@@ -25,12 +25,18 @@ over "movensys_manipulator" (
         </movensys_manipulator/Physics/left_arm_joint3>,
         </movensys_manipulator/Physics/left_arm_joint4>,
         </movensys_manipulator/Physics/left_arm_joint5>,
+        </movensys_manipulator/Physics/left_arm_gripper_mount>,
+        </movensys_manipulator/Physics/left_arm_picker_1_joint>,
+        </movensys_manipulator/Physics/left_arm_picker_2_joint>,
         </movensys_manipulator/Physics/right_arm_joint0>,
         </movensys_manipulator/Physics/right_arm_joint1>,
         </movensys_manipulator/Physics/right_arm_joint2>,
         </movensys_manipulator/Physics/right_arm_joint3>,
         </movensys_manipulator/Physics/right_arm_joint4>,
         </movensys_manipulator/Physics/right_arm_joint5>,
+        </movensys_manipulator/Physics/right_arm_gripper_mount>,
+        </movensys_manipulator/Physics/right_arm_picker_1_joint>,
+        </movensys_manipulator/Physics/right_arm_picker_2_joint>,
     ]
     prepend rel isaac:physics:robotLinks = [
         </movensys_manipulator/Geometry/world_manipulator/column>,
@@ -41,6 +47,9 @@ over "movensys_manipulator" (
         </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4>,
         </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5>,
         </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6>,
+        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper>,
+        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1>,
+        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2>,
         </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0>,
         </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1>,
         </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2>,
@@ -48,6 +57,9 @@ over "movensys_manipulator" (
         </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4>,
         </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5>,
         </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6>,
+        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper>,
+        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1>,
+        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2>,
     ]
     token isaac:robotType = "Default"
 
@@ -87,6 +99,29 @@ over "movensys_manipulator" (
                                             prepend apiSchemas = ["IsaacLinkAPI"]
                                         )
                                         {
+                                            over "left_arm_gripper" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                                over "left_arm_picker_1" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                }
+
+                                                over "left_arm_picker_2" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                }
+
+                                                over "left_arm_grasp" (
+                                                    prepend apiSchemas = ["IsaacSiteAPI"]
+                                                )
+                                                {
+                                                }
+                                            }
+
                                             over "left_arm_tcp" (
                                                 prepend apiSchemas = ["IsaacSiteAPI"]
                                             )
@@ -128,6 +163,29 @@ over "movensys_manipulator" (
                                             prepend apiSchemas = ["IsaacLinkAPI"]
                                         )
                                         {
+                                            over "right_arm_gripper" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                                over "right_arm_picker_1" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                }
+
+                                                over "right_arm_picker_2" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                }
+
+                                                over "right_arm_grasp" (
+                                                    prepend apiSchemas = ["IsaacSiteAPI"]
+                                                )
+                                                {
+                                                }
+                                            }
+
                                             over "right_arm_tcp" (
                                                 prepend apiSchemas = ["IsaacSiteAPI"]
                                             )
@@ -231,6 +289,42 @@ over "movensys_manipulator" (
         }
 
         over "right_arm_joint5" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_gripper_mount" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_picker_1_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_picker_2_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_gripper_mount" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_picker_1_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_picker_2_joint" (
             prepend apiSchemas = ["IsaacJointAPI"]
         )
         {

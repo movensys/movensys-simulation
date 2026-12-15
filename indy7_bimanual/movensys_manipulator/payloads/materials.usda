@@ -73,5 +73,67 @@ def Scope "Materials"
             token outputs:surface
         }
     }
+
+    def Material "gripper_black"
+    {
+        color3f inputs:diffuseColor = (0.013411745, 0.013411746, 0.015325202)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/gripper_black/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/gripper_black.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/gripper_black.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/gripper_black.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/gripper_black.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "gripper_grey"
+    {
+        color3f inputs:diffuseColor = (0.2632734, 0.27383846, 0.29569978)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/gripper_grey/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/gripper_grey.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/gripper_grey.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/gripper_grey.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/gripper_grey.inputs:roughness>
+            token outputs:surface
+        }
+    }
 }
 

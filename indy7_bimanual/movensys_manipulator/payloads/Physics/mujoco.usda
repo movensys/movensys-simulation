@@ -102,6 +102,34 @@ over "movensys_manipulator"
         {
         }
 
+        over "left_arm_picker_1_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:linear", "PhysicsJointStateAPI:linear"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_picker_2_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:linear", "PhysicsJointStateAPI:linear"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_picker_1_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:linear", "PhysicsJointStateAPI:linear"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_picker_2_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:linear", "PhysicsJointStateAPI:linear"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
         def MjcActuator "left_arm_joint0_actuator"
         {
             uniform double[] mjc:biasPrm = [0, -1745.3292236328125, -174.53292846679688, 0, 0, 0, 0, 0, 0, 0]
@@ -244,6 +272,54 @@ over "movensys_manipulator"
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
             append rel mjc:target = </movensys_manipulator/Physics/right_arm_joint5>
+        }
+
+        def MjcActuator "left_arm_picker_1_joint_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -120000, -3000, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 160
+            uniform double mjc:forceRange:min = -160
+            uniform double[] mjc:gainPrm = [120000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </movensys_manipulator/Physics/left_arm_picker_1_joint>
+        }
+
+        def MjcActuator "left_arm_picker_2_joint_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -120000, -3000, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 160
+            uniform double mjc:forceRange:min = -160
+            uniform double[] mjc:gainPrm = [120000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </movensys_manipulator/Physics/left_arm_picker_2_joint>
+        }
+
+        def MjcActuator "right_arm_picker_1_joint_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -120000, -3000, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 160
+            uniform double mjc:forceRange:min = -160
+            uniform double[] mjc:gainPrm = [120000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </movensys_manipulator/Physics/right_arm_picker_1_joint>
+        }
+
+        def MjcActuator "right_arm_picker_2_joint_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -120000, -3000, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 160
+            uniform double mjc:forceRange:min = -160
+            uniform double[] mjc:gainPrm = [120000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </movensys_manipulator/Physics/right_arm_picker_2_joint>
         }
     }
 }

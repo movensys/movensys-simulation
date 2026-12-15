@@ -102,6 +102,46 @@ over "movensys_manipulator"
             float physxJoint:maxJointVelocity = 180
         }
 
+        over "left_arm_picker_1_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 10
+            float physxJoint:maxJointVelocity = 0.053
+        }
+
+        over "left_arm_picker_2_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 10
+            float physxJoint:maxJointVelocity = 0.053
+        }
+
+        over "right_arm_picker_1_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 10
+            float physxJoint:maxJointVelocity = 0.053
+        }
+
+        over "right_arm_picker_2_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 10
+            float physxJoint:maxJointVelocity = 0.053
+        }
+
+        over "pad_rubber" (
+            prepend apiSchemas = ["PhysxMaterialAPI"]
+        )
+        {
+            float physxMaterial:compliantContactDamping = 10
+            float physxMaterial:compliantContactStiffness = 30000
+        }
+
         over "world_manipulator_to_column" (
             prepend apiSchemas = ["PhysxArticulationAPI"]
         )
