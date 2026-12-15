@@ -15,6 +15,10 @@ robot, gripper or wheels, sensors, and the `isaacsim.ros2.bridge` action graphs
 (joint states, `/cmd_vel_safe`, camera, LiDAR, TF) needed by the matching example, so
 you can launch a demo without authoring the scene from scratch.
 
+It also ships simulation-only scenes of the bi-manual Indy7 cell
+(`indy7_bimanual`), which MoveIt 2 drives through the simulator bridge of
+`movensys-manipulator`.
+
 ## Repository Layout
 
 ```
@@ -24,6 +28,10 @@ you can launch a demo without authoring the scene from scratch.
 │   └── board_game_stuffs/      # RoboPoly board, dice, and tray assets + generators
 ├── dobot_cr5a/   # USD scenes for the Dobot CR5A manipulator
 │   └── movensys_manipulator/   # shared CR5A robot asset
+├── indy7_bimanual/   # USD scenes for the bi-manual Indy7 cell (simulation only)
+│   ├── movensys_manipulator/   # shared two-arm robot asset and the cell's colliders
+│   ├── cell/                   # CAD of the cell, drawn only
+│   └── bottle_packing/         # bottle, crate, tray, and carton assets
 └── diffbot/      # USD scenes for the differential-drive mobile base
     └── movensys_navigation/    # shared diffbot robot asset
 ```
@@ -33,6 +41,10 @@ Isaac Sim asset structure — `configuration/*_base.usd`, `*_physics.usd`,
 `*_robot.usd`, and `*_sensor.usd` layers composed into a single entry-point
 `movensys_<domain>.usd`. The numbered scenes reference that asset, so a fix to
 the robot, its physics, or its sensors propagates to every scene at once.
+
+`indy7_bimanual/` is the exception: its robot asset has the layout of the Isaac
+Sim 6.2 URDF importer, and the whole folder is generated. See
+[`indy7_bimanual/README.md`](indy7_bimanual/README.md).
 
 ### Scene naming convention
 
@@ -66,6 +78,20 @@ Diffbot scenes are not numbered; they use the `navigation_<mode>.usd` form.
 |---------------------|-----------------------------|----------------------|-----------------------|
 | Trajectory planning | `trajectory_simulation.usd` | `trajectory_hil.usd` | `trajectory_real.usd` |
 
+### `indy7_bimanual/` — bi-manual Indy7 cell
+
+| Scene                          | Simulation                      |
+|--------------------------------|---------------------------------|
+| Trajectory planning, two arms  | `trajectory_simulation.usd`     |
+| Bottle-packing cell            | `bottle_packing_simulation.usd` |
+
+Two Indy7 v3 arms on one column, as a single twelve-joint robot for the
+`indy7_bimanual` model of `movensys-manipulator`. The packing scene adds a crate
+of bottles, a tray, and a carton on the table. There are no `hil` or `real`
+scenes, and these two need Isaac Sim 6.2. The ROS 2 topics, the layout, and the
+launch commands are in
+[`indy7_bimanual/README.md`](indy7_bimanual/README.md).
+
 ### `diffbot/` — mobile base
 
 | Scene                                     | Simulation                  | HIL                  |
@@ -90,6 +116,7 @@ token placement for perception training data. See
 
 - Ubuntu 22.04 or 24.04
 - [NVIDIA Isaac Sim](https://docs.isaacsim.omniverse.nvidia.com/5.0.0/installation/index.html) 5.0.0+
+  (6.2 for the `indy7_bimanual` scenes)
 - ROS 2 (Jazzy recommended) with the `isaacsim.ros2.bridge` extension enabled
 - One of the driving workspaces:
   [`movensys-manipulator`](https://github.com/movensys/movensys-manipulator) for

@@ -1,0 +1,638 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "movensys_manipulator"
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+over "movensys_manipulator"
+{
+    over "Geometry"
+    {
+        over "world_manipulator"
+        {
+            over "column" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsFilteredPairsAPI"]
+            )
+            {
+                rel physics:filteredPairs = [
+                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6>,
+                ]
+
+                over "left_arm_link0" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.00549180095, 0.00562552155, 0.00908944595, 0.0000361630317, 0.0000268581025, 0.00000457300935]
+                    point3f physics:centerOfMass = (-0.0011066182, 0.000445672, 0.034577668)
+                    float3 physics:diagonalInertia = (0.0054824757, 0.00563464, 0.009089653)
+                    rel physics:filteredPairs = [
+                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6>,
+                    ]
+                    float physics:mass = 1.8675212
+                    quatf physics:principalAxes = (0.9923521, -0.001155114, 0.0036246392, -0.12338072)
+
+                    over "left_arm_link1" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0.16599987, 0.13575901, 0.053573751, -0.00012450935, 0.00020017383, 0.062154235]
+                        point3f physics:centerOfMass = (-0.00009928699, -0.047614556, 0.12778372)
+                        float3 physics:diagonalInertia = (0.020155914, 0.16600017, 0.16917653)
+                        rel physics:filteredPairs = [
+                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6>,
+                        ]
+                        float physics:mass = 13.799347
+                        quatf physics:principalAxes = (0.6073062, -0.36107147, -0.3644985, -0.6065867)
+
+                        over "left_arm_link2" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                        )
+                        {
+                            double[] newton:inertia = [0.027474705, 0.25105495, 0.24175953, 0.0007212328, -0.0283402, 0.000070083652]
+                            point3f physics:centerOfMass = (-0.20323718, 0.00043563478, 0.07841222)
+                            float3 physics:diagonalInertia = (0.02378763, 0.2454442, 0.25105736)
+                            rel physics:filteredPairs = [
+                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6>,
+                            ]
+                            float physics:mass = 7.6008234
+                            quatf physics:principalAxes = (0.7070313, 0.7042236, -0.046897702, 0.04445785)
+
+                            over "left_arm_link3" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                            )
+                            {
+                                double[] newton:inertia = [0.0044071435, 0.029710782, 0.029376802, -0.000010734036, -0.0028931149, 3.4072864e-7]
+                                point3f physics:centerOfMass = (-0.09522467, 0.000022679129, -0.06858979)
+                                float3 physics:diagonalInertia = (0.004076311, 0.02970699, 0.029711425)
+                                rel physics:filteredPairs = [
+                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6>,
+                                ]
+                                float physics:mass = 3.3232222
+                                quatf physics:principalAxes = (0.5560095, 0.82922626, -0.03151421, 0.0473727)
+
+                                over "left_arm_link4" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                                )
+                                {
+                                    double[] newton:inertia = [0.0052373848, 0.0030103134, 0.0046495136, 0.0000060398489, -0.0000038600018, 0.0013146437]
+                                    point3f physics:centerOfMass = (-0.000015007611, 0.03900423, 0.054432716)
+                                    float3 physics:diagonalInertia = (0.0022806923, 0.0052374005, 0.0053791185)
+                                    rel physics:filteredPairs = [
+                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6>,
+                                    ]
+                                    float physics:mass = 2.6598935
+                                    quatf physics:principalAxes = (0.17807838, 0.68343127, 0.685643, -0.1763617)
+
+                                    over "left_arm_link5" (
+                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                                    )
+                                    {
+                                        double[] newton:inertia = [0.0028464076, 0.0024204679, 0.0028972719, 0.0000026329532, -0.0000056256738, -0.000051541339]
+                                        point3f physics:centerOfMass = (-0.000033349046, 0.024999656, 0.056660417)
+                                        float3 physics:diagonalInertia = (0.0024149506, 0.0028458114, 0.0029033853)
+                                        rel physics:filteredPairs = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6>
+                                        float physics:mass = 2.6363852
+                                        quatf physics:principalAxes = (-0.0012922514, 0.7054479, 0.70488894, 0.07398071)
+
+                                        over "left_arm_link6" (
+                                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                        )
+                                        {
+                                            double[] newton:inertia = [0.00055826783, 0.00064583339, 0.00087319823, 5.5313729e-7, -3.8360885e-7, 0.0000084759527]
+                                            point3f physics:centerOfMass = (-0.000017442104, 0.0032494713, 0.028980488)
+                                            float3 physics:diagonalInertia = (0.00055826374, 0.00064552156, 0.00087351416)
+                                            float physics:mass = 0.60020685
+                                            quatf physics:principalAxes = (0.99982154, -0.018600643, -0.00063571223, -0.0032379536)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                over "right_arm_link0" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.00549180095, 0.00562552155, 0.00908944595, 0.0000361630317, 0.0000268581025, 0.00000457300935]
+                    point3f physics:centerOfMass = (-0.0011066182, 0.000445672, 0.034577668)
+                    float3 physics:diagonalInertia = (0.0054824757, 0.00563464, 0.009089653)
+                    rel physics:filteredPairs = [
+                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6>,
+                    ]
+                    float physics:mass = 1.8675212
+                    quatf physics:principalAxes = (0.9923521, -0.001155114, 0.0036246392, -0.12338072)
+
+                    over "right_arm_link1" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0.16599987, 0.13575901, 0.053573751, -0.00012450935, 0.00020017383, 0.062154235]
+                        point3f physics:centerOfMass = (-0.00009928699, -0.047614556, 0.12778372)
+                        float3 physics:diagonalInertia = (0.020155914, 0.16600017, 0.16917653)
+                        rel physics:filteredPairs = [
+                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6>,
+                        ]
+                        float physics:mass = 13.799347
+                        quatf physics:principalAxes = (0.6073062, -0.36107147, -0.3644985, -0.6065867)
+
+                        over "right_arm_link2" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                        )
+                        {
+                            double[] newton:inertia = [0.027474705, 0.25105495, 0.24175953, 0.0007212328, -0.0283402, 0.000070083652]
+                            point3f physics:centerOfMass = (-0.20323718, 0.00043563478, 0.07841222)
+                            float3 physics:diagonalInertia = (0.02378763, 0.2454442, 0.25105736)
+                            rel physics:filteredPairs = [
+                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6>,
+                            ]
+                            float physics:mass = 7.6008234
+                            quatf physics:principalAxes = (0.7070313, 0.7042236, -0.046897702, 0.04445785)
+
+                            over "right_arm_link3" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                            )
+                            {
+                                double[] newton:inertia = [0.0044071435, 0.029710782, 0.029376802, -0.000010734036, -0.0028931149, 3.4072864e-7]
+                                point3f physics:centerOfMass = (-0.09522467, 0.000022679129, -0.06858979)
+                                float3 physics:diagonalInertia = (0.004076311, 0.02970699, 0.029711425)
+                                rel physics:filteredPairs = [
+                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6>,
+                                ]
+                                float physics:mass = 3.3232222
+                                quatf physics:principalAxes = (0.5560095, 0.82922626, -0.03151421, 0.0473727)
+
+                                over "right_arm_link4" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                                )
+                                {
+                                    double[] newton:inertia = [0.0052373848, 0.0030103134, 0.0046495136, 0.0000060398489, -0.0000038600018, 0.0013146437]
+                                    point3f physics:centerOfMass = (-0.000015007611, 0.03900423, 0.054432716)
+                                    float3 physics:diagonalInertia = (0.0022806923, 0.0052374005, 0.0053791185)
+                                    rel physics:filteredPairs = [
+                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6>,
+                                    ]
+                                    float physics:mass = 2.6598935
+                                    quatf physics:principalAxes = (0.17807838, 0.68343127, 0.685643, -0.1763617)
+
+                                    over "right_arm_link5" (
+                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                                    )
+                                    {
+                                        double[] newton:inertia = [0.0028464076, 0.0024204679, 0.0028972719, 0.0000026329532, -0.0000056256738, -0.000051541339]
+                                        point3f physics:centerOfMass = (-0.000033349046, 0.024999656, 0.056660417)
+                                        float3 physics:diagonalInertia = (0.0024149506, 0.0028458114, 0.0029033853)
+                                        rel physics:filteredPairs = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6>
+                                        float physics:mass = 2.6363852
+                                        quatf physics:principalAxes = (-0.0012922514, 0.7054479, 0.70488894, 0.07398071)
+
+                                        over "right_arm_link6" (
+                                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                        )
+                                        {
+                                            double[] newton:inertia = [0.00055826783, 0.00064583339, 0.00087319823, 5.5313729e-7, -3.8360885e-7, 0.0000084759527]
+                                            point3f physics:centerOfMass = (-0.000017442104, 0.0032494713, 0.028980488)
+                                            float3 physics:diagonalInertia = (0.00055826374, 0.00064552156, 0.00087351416)
+                                            float physics:mass = 0.60020685
+                                            quatf physics:principalAxes = (0.99982154, -0.018600643, -0.00063571223, -0.0032379536)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                over "box_6" (
+                    prepend apiSchemas = ["NewtonCollisionAPI"]
+                )
+                {
+                }
+
+                over "box_7" (
+                    prepend apiSchemas = ["NewtonCollisionAPI"]
+                )
+                {
+                }
+
+                over "box_8" (
+                    prepend apiSchemas = ["NewtonCollisionAPI"]
+                )
+                {
+                }
+
+                over "box_9" (
+                    prepend apiSchemas = ["NewtonCollisionAPI"]
+                )
+                {
+                }
+
+                over "box_10" (
+                    prepend apiSchemas = ["NewtonCollisionAPI"]
+                )
+                {
+                }
+
+                over "box_11" (
+                    prepend apiSchemas = ["NewtonCollisionAPI"]
+                )
+                {
+                }
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        def PhysicsRevoluteJoint "left_arm_joint0" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 174.53293
+            float drive:angular:physics:maxForce = 431.97
+            float drive:angular:physics:stiffness = 1745.3292
+            uniform token drive:angular:physics:type = "force"
+            float newton:damping = 0.0017453292
+            float newton:friction = 10
+            float newton:velocityLimit = 150
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1>
+            point3f physics:localPos0 = (5.551115e-17, 2.220446e-16, 0.0785)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -175
+            float physics:upperLimit = 175
+            custom float urdf:limit:effort = 431.97
+        }
+
+        def PhysicsRevoluteJoint "left_arm_joint1" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 174.53293
+            float drive:angular:physics:maxForce = 431.97
+            float drive:angular:physics:stiffness = 1745.3292
+            uniform token drive:angular:physics:type = "force"
+            float newton:damping = 0.0017453292
+            float newton:friction = 10
+            float newton:velocityLimit = 150
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2>
+            point3f physics:localPos0 = (1.110223e-16, -0.1105, 0.2215)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.5, -0.5, -0.5, 0.5)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -175
+            float physics:upperLimit = 175
+            custom float urdf:limit:effort = 431.97
+        }
+
+        def PhysicsRevoluteJoint "left_arm_joint2" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 174.53293
+            float drive:angular:physics:maxForce = 197.23
+            float drive:angular:physics:stiffness = 1745.3292
+            uniform token drive:angular:physics:type = "force"
+            float newton:damping = 0.0017453292
+            float newton:friction = 10
+            float newton:velocityLimit = 150
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3>
+            point3f physics:localPos0 = (-0.45, 0, -0.0335)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -175
+            float physics:upperLimit = 175
+            custom float urdf:limit:effort = 197.23
+        }
+
+        def PhysicsRevoluteJoint "left_arm_joint3" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 34.906586
+            float drive:angular:physics:maxForce = 79.79
+            float drive:angular:physics:stiffness = 349.06586
+            uniform token drive:angular:physics:type = "force"
+            float newton:damping = 0.0017453292
+            float newton:friction = 10
+            float newton:velocityLimit = 180
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4>
+            point3f physics:localPos0 = (-0.2845, 0, -0.0735)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.5, 0.5, -0.5, -0.5)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -175
+            float physics:upperLimit = 175
+            custom float urdf:limit:effort = 79.79
+        }
+
+        def PhysicsRevoluteJoint "left_arm_joint4" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 34.906586
+            float drive:angular:physics:maxForce = 79.79
+            float drive:angular:physics:stiffness = 349.06586
+            uniform token drive:angular:physics:type = "force"
+            float newton:damping = 0.0017453292
+            float newton:friction = 10
+            float newton:velocityLimit = 180
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5>
+            point3f physics:localPos0 = (-1.6653345e-16, 0.1405, 0.065486)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, -0.70710677, 5.551115e-17, -3.611865e-17)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -175
+            float physics:upperLimit = 175
+            custom float urdf:limit:effort = 79.79
+        }
+
+        def PhysicsRevoluteJoint "left_arm_joint5" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 34.906586
+            float drive:angular:physics:maxForce = 79.79
+            float drive:angular:physics:stiffness = 349.06586
+            uniform token drive:angular:physics:type = "force"
+            float newton:damping = 0.0017453292
+            float newton:friction = 10
+            float newton:velocityLimit = 180
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6>
+            point3f physics:localPos0 = (0, -0.050495, 0.058505)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (3.6086134e-12, 3.6086134e-12, -0.70710677, 0.70710677)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -215
+            float physics:upperLimit = 215
+            custom float urdf:limit:effort = 79.79
+        }
+
+        def PhysicsRevoluteJoint "right_arm_joint0" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 174.53293
+            float drive:angular:physics:maxForce = 431.97
+            float drive:angular:physics:stiffness = 1745.3292
+            uniform token drive:angular:physics:type = "force"
+            float newton:damping = 0.0017453292
+            float newton:friction = 10
+            float newton:velocityLimit = 150
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1>
+            point3f physics:localPos0 = (5.551115e-17, 0, 0.0785)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -175
+            float physics:upperLimit = 175
+            custom float urdf:limit:effort = 431.97
+        }
+
+        def PhysicsRevoluteJoint "right_arm_joint1" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 174.53293
+            float drive:angular:physics:maxForce = 431.97
+            float drive:angular:physics:stiffness = 1745.3292
+            uniform token drive:angular:physics:type = "force"
+            float newton:damping = 0.0017453292
+            float newton:friction = 10
+            float newton:velocityLimit = 150
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2>
+            point3f physics:localPos0 = (5.551115e-17, -0.1105, 0.2215)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.5, -0.5, -0.5, 0.5)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -175
+            float physics:upperLimit = 175
+            custom float urdf:limit:effort = 431.97
+        }
+
+        def PhysicsRevoluteJoint "right_arm_joint2" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 174.53293
+            float drive:angular:physics:maxForce = 197.23
+            float drive:angular:physics:stiffness = 1745.3292
+            uniform token drive:angular:physics:type = "force"
+            float newton:damping = 0.0017453292
+            float newton:friction = 10
+            float newton:velocityLimit = 150
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3>
+            point3f physics:localPos0 = (-0.45, -5.551115e-17, -0.0335)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -175
+            float physics:upperLimit = 175
+            custom float urdf:limit:effort = 197.23
+        }
+
+        def PhysicsRevoluteJoint "right_arm_joint3" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 34.906586
+            float drive:angular:physics:maxForce = 79.79
+            float drive:angular:physics:stiffness = 349.06586
+            uniform token drive:angular:physics:type = "force"
+            float newton:damping = 0.0017453292
+            float newton:friction = 10
+            float newton:velocityLimit = 180
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4>
+            point3f physics:localPos0 = (-0.2845, 5.551115e-17, -0.0735)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.5, 0.5, -0.5, -0.5)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -175
+            float physics:upperLimit = 175
+            custom float urdf:limit:effort = 79.79
+        }
+
+        def PhysicsRevoluteJoint "right_arm_joint4" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 34.906586
+            float drive:angular:physics:maxForce = 79.79
+            float drive:angular:physics:stiffness = 349.06586
+            uniform token drive:angular:physics:type = "force"
+            float newton:damping = 0.0017453292
+            float newton:friction = 10
+            float newton:velocityLimit = 180
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5>
+            point3f physics:localPos0 = (-5.551115e-17, 0.1405, 0.065486)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, -0.70710677, -5.551115e-17, 5.951022e-17)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -175
+            float physics:upperLimit = 175
+            custom float urdf:limit:effort = 79.79
+        }
+
+        def PhysicsRevoluteJoint "right_arm_joint5" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 34.906586
+            float drive:angular:physics:maxForce = 79.79
+            float drive:angular:physics:stiffness = 349.06586
+            uniform token drive:angular:physics:type = "force"
+            float newton:damping = 0.0017453292
+            float newton:friction = 10
+            float newton:velocityLimit = 180
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6>
+            point3f physics:localPos0 = (-1.110223e-16, -0.050495, 0.058505)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (3.60878e-12, 3.608669e-12, -0.70710677, 0.70710677)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -215
+            float physics:upperLimit = 215
+            custom float urdf:limit:effort = 79.79
+        }
+
+        def PhysicsFixedJoint "world_manipulator_to_column" (
+            prepend apiSchemas = ["PhysicsArticulationRootAPI", "NewtonArticulationRootAPI"]
+        )
+        {
+            bool newton:selfCollisionEnabled = 1
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "left_arm_mount"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0>
+            point3f physics:localPos0 = (0.158034, 0.2525, 1.4)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.3799282, -0.37992817, 0.59636784, -0.59636784)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_arm_mount"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0>
+            point3f physics:localPos0 = (-0.158031, 0.2525, 1.4)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.3799282, 0.37992817, 0.59636784, -0.59636784)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+    }
+}
+
