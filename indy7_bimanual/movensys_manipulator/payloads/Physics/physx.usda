@@ -106,32 +106,170 @@ over "movensys_manipulator"
             prepend apiSchemas = ["PhysxJointAPI"]
         )
         {
-            float physxJoint:armature = 10
-            float physxJoint:maxJointVelocity = 0.053
+            float physxJoint:armature = 0.050410353
+            float physxJoint:maxJointVelocity = 60.10327
+        }
+
+        over "left_arm_picker_1_finger_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "left_arm_picker_1_outer_link_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "left_arm_picker_1_rocker_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "left_arm_picker_1_coupler_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "left_arm_picker_1_push_rod_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
         }
 
         over "left_arm_picker_2_joint" (
             prepend apiSchemas = ["PhysxJointAPI"]
         )
         {
-            float physxJoint:armature = 10
-            float physxJoint:maxJointVelocity = 0.053
+            float physxJoint:armature = 0.001
+        }
+
+        over "left_arm_picker_2_finger_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "left_arm_picker_2_outer_link_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "left_arm_picker_2_rocker_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "left_arm_picker_2_coupler_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "left_arm_picker_2_push_rod_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
         }
 
         over "right_arm_picker_1_joint" (
             prepend apiSchemas = ["PhysxJointAPI"]
         )
         {
-            float physxJoint:armature = 10
-            float physxJoint:maxJointVelocity = 0.053
+            float physxJoint:armature = 0.050410353
+            float physxJoint:maxJointVelocity = 60.10327
+        }
+
+        over "right_arm_picker_1_finger_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "right_arm_picker_1_outer_link_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "right_arm_picker_1_rocker_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "right_arm_picker_1_coupler_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "right_arm_picker_1_push_rod_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
         }
 
         over "right_arm_picker_2_joint" (
             prepend apiSchemas = ["PhysxJointAPI"]
         )
         {
-            float physxJoint:armature = 10
-            float physxJoint:maxJointVelocity = 0.053
+            float physxJoint:armature = 0.001
+        }
+
+        over "right_arm_picker_2_finger_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "right_arm_picker_2_outer_link_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "right_arm_picker_2_rocker_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "right_arm_picker_2_coupler_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "right_arm_picker_2_push_rod_joint" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
         }
 
         over "pad_rubber" (

@@ -15,52 +15,504 @@ over "movensys_manipulator"
 {
     over "Physics"
     {
-        def PhysicsPrismaticJoint "left_arm_picker_2_joint" (
-            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:linear", "PhysicsJointStateAPI:linear"]
+        def PhysicsRevoluteJoint "left_arm_picker_1_finger_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
         )
         {
-            float drive:linear:physics:damping = 0
-            float drive:linear:physics:maxForce = 160
-            float drive:linear:physics:stiffness = 0
-            uniform token drive:linear:physics:type = "force"
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            float newton:mimicCoef1 = -1
             rel newton:mimicJoint = </movensys_manipulator/Physics/left_arm_picker_1_joint>
-            float newton:velocityLimit = 0.053
-            uniform token physics:axis = "X"
+            float newton:velocityLimit = 60.10327
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1>
+            point3f physics:localPos0 = (0.0391, 0, 0.038681)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -54.092945
+            float physics:upperLimit = 0
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "left_arm_picker_1_outer_link_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            rel newton:mimicJoint = </movensys_manipulator/Physics/left_arm_picker_1_joint>
+            float newton:velocityLimit = 60.10327
+            uniform token physics:axis = "Y"
             custom rel physics:body0
             append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper>
             custom rel physics:body1
-            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2>
-            point3f physics:localPos0 = (-0.0475, 0, 0.16754)
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_outer_link>
+            point3f physics:localPos0 = (0.03657, 0, 0.098332)
             point3f physics:localPos1 = (0, 0, 0)
-            quatf physics:localRot0 = (2.7755576e-17, -1, 1.110223e-16, -5.551115e-17)
-            quatf physics:localRot1 = (0, 0, -1, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
             float physics:lowerLimit = 0
-            float physics:upperLimit = 0.0475
-            custom float urdf:limit:effort = 160
+            float physics:upperLimit = 54.092945
+            custom float urdf:limit:effort = 8.8
         }
 
-        def PhysicsPrismaticJoint "right_arm_picker_2_joint" (
-            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:linear", "PhysicsJointStateAPI:linear"]
+        def PhysicsRevoluteJoint "left_arm_picker_1_rocker_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
         )
         {
-            float drive:linear:physics:damping = 0
-            float drive:linear:physics:maxForce = 160
-            float drive:linear:physics:stiffness = 0
-            uniform token drive:linear:physics:type = "force"
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            float newton:mimicCoef1 = 0.6783
+            rel newton:mimicJoint = </movensys_manipulator/Physics/left_arm_picker_1_joint>
+            float newton:velocityLimit = 40.76805
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker>
+            point3f physics:localPos0 = (0.015896, 0, 0.105856)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 36.691246
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "left_arm_picker_1_coupler_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            float newton:mimicCoef1 = 0.9915
+            rel newton:mimicJoint = </movensys_manipulator/Physics/left_arm_picker_1_joint>
+            float newton:velocityLimit = 59.592396
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1/left_arm_picker_1_coupler>
+            point3f physics:localPos0 = (0.011276, -2.220446e-16, -0.004104)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 53.633156
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "left_arm_picker_1_push_rod_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            float newton:mimicCoef1 = -1.0496
+            rel newton:mimicJoint = </movensys_manipulator/Physics/left_arm_picker_1_joint>
+            float newton:velocityLimit = 63.084396
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker/left_arm_picker_1_push_rod>
+            point3f physics:localPos0 = (0.029365, 0, -0.022509)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -56.775955
+            float physics:upperLimit = 0
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "left_arm_picker_2_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            rel newton:mimicJoint = </movensys_manipulator/Physics/left_arm_picker_1_joint>
+            float newton:velocityLimit = 60.10327
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link>
+            point3f physics:localPos0 = (-0.015896, 0, 0.105856)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (5.551115e-17, 1.6653345e-16, 1, 5.551115e-17)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 54.092945
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "left_arm_picker_2_finger_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            float newton:mimicCoef1 = -1
+            rel newton:mimicJoint = </movensys_manipulator/Physics/left_arm_picker_1_joint>
+            float newton:velocityLimit = 60.10327
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2>
+            point3f physics:localPos0 = (0.0391, 0, 0.038681)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (5.551115e-17, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -54.092945
+            float physics:upperLimit = 0
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "left_arm_picker_2_outer_link_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            rel newton:mimicJoint = </movensys_manipulator/Physics/left_arm_picker_1_joint>
+            float newton:velocityLimit = 60.10327
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_outer_link>
+            point3f physics:localPos0 = (-0.03657, 0, 0.098332)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (5.551115e-17, 1.6653345e-16, 1, 5.551115e-17)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 54.092945
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "left_arm_picker_2_rocker_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            float newton:mimicCoef1 = 0.6783
+            rel newton:mimicJoint = </movensys_manipulator/Physics/left_arm_picker_1_joint>
+            float newton:velocityLimit = 40.76805
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>
+            point3f physics:localPos0 = (-0.015896, 0, 0.105856)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (5.551115e-17, 1.6653345e-16, 1, 5.551115e-17)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 36.691246
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "left_arm_picker_2_coupler_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            float newton:mimicCoef1 = 0.9915
+            rel newton:mimicJoint = </movensys_manipulator/Physics/left_arm_picker_1_joint>
+            float newton:velocityLimit = 59.592396
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2/left_arm_picker_2_coupler>
+            point3f physics:localPos0 = (0.011276, 0, -0.004104)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (5.551115e-17, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 53.633156
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "left_arm_picker_2_push_rod_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            float newton:mimicCoef1 = -1.0496
+            rel newton:mimicJoint = </movensys_manipulator/Physics/left_arm_picker_1_joint>
+            float newton:velocityLimit = 63.084396
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>
+            point3f physics:localPos0 = (0.029365, 0, -0.022509)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (5.551115e-17, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -56.775955
+            float physics:upperLimit = 0
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "right_arm_picker_1_finger_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            float newton:mimicCoef1 = -1
             rel newton:mimicJoint = </movensys_manipulator/Physics/right_arm_picker_1_joint>
-            float newton:velocityLimit = 0.053
-            uniform token physics:axis = "X"
+            float newton:velocityLimit = 60.10327
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1>
+            point3f physics:localPos0 = (0.0391, 2.220446e-16, 0.038681)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (2.7755576e-17, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -54.092945
+            float physics:upperLimit = 0
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "right_arm_picker_1_outer_link_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            rel newton:mimicJoint = </movensys_manipulator/Physics/right_arm_picker_1_joint>
+            float newton:velocityLimit = 60.10327
+            uniform token physics:axis = "Y"
             custom rel physics:body0
             append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper>
             custom rel physics:body1
-            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2>
-            point3f physics:localPos0 = (-0.0475, 2.220446e-16, 0.16754)
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_outer_link>
+            point3f physics:localPos0 = (0.03657, 2.220446e-16, 0.098332)
             point3f physics:localPos1 = (0, 0, 0)
-            quatf physics:localRot0 = (-5.551115e-17, -1, 5.551115e-17, -2.7755576e-17)
-            quatf physics:localRot1 = (0, 0, -1, 0)
+            quatf physics:localRot0 = (2.7755576e-17, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
             float physics:lowerLimit = 0
-            float physics:upperLimit = 0.0475
-            custom float urdf:limit:effort = 160
+            float physics:upperLimit = 54.092945
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "right_arm_picker_1_rocker_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            float newton:mimicCoef1 = 0.6783
+            rel newton:mimicJoint = </movensys_manipulator/Physics/right_arm_picker_1_joint>
+            float newton:velocityLimit = 40.76805
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker>
+            point3f physics:localPos0 = (0.015896, 2.220446e-16, 0.105856)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (2.7755576e-17, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 36.691246
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "right_arm_picker_1_coupler_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            float newton:mimicCoef1 = 0.9915
+            rel newton:mimicJoint = </movensys_manipulator/Physics/right_arm_picker_1_joint>
+            float newton:velocityLimit = 59.592396
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1/right_arm_picker_1_coupler>
+            point3f physics:localPos0 = (0.011276, 2.220446e-16, -0.004104)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (2.7755576e-17, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 53.633156
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "right_arm_picker_1_push_rod_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            float newton:mimicCoef1 = -1.0496
+            rel newton:mimicJoint = </movensys_manipulator/Physics/right_arm_picker_1_joint>
+            float newton:velocityLimit = 63.084396
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker/right_arm_picker_1_push_rod>
+            point3f physics:localPos0 = (0.029365, 2.220446e-16, -0.022509)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (2.7755576e-17, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -56.775955
+            float physics:upperLimit = 0
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "right_arm_picker_2_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            rel newton:mimicJoint = </movensys_manipulator/Physics/right_arm_picker_1_joint>
+            float newton:velocityLimit = 60.10327
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link>
+            point3f physics:localPos0 = (-0.015896, 2.220446e-16, 0.105856)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (2.7755576e-17, 5.551115e-17, 1, -5.551115e-17)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 54.092945
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "right_arm_picker_2_finger_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            float newton:mimicCoef1 = -1
+            rel newton:mimicJoint = </movensys_manipulator/Physics/right_arm_picker_1_joint>
+            float newton:velocityLimit = 60.10327
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2>
+            point3f physics:localPos0 = (0.0391, -2.220446e-16, 0.038681)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -54.092945
+            float physics:upperLimit = 0
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "right_arm_picker_2_outer_link_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            rel newton:mimicJoint = </movensys_manipulator/Physics/right_arm_picker_1_joint>
+            float newton:velocityLimit = 60.10327
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_outer_link>
+            point3f physics:localPos0 = (-0.03657, 2.220446e-16, 0.098332)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (2.7755576e-17, 5.551115e-17, 1, -5.551115e-17)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 54.092945
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "right_arm_picker_2_rocker_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            float newton:mimicCoef1 = 0.6783
+            rel newton:mimicJoint = </movensys_manipulator/Physics/right_arm_picker_1_joint>
+            float newton:velocityLimit = 40.76805
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>
+            point3f physics:localPos0 = (-0.015896, 2.220446e-16, 0.105856)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (2.7755576e-17, 5.551115e-17, 1, -5.551115e-17)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 36.691246
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "right_arm_picker_2_coupler_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            float newton:mimicCoef1 = 0.9915
+            rel newton:mimicJoint = </movensys_manipulator/Physics/right_arm_picker_1_joint>
+            float newton:velocityLimit = 59.592396
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2/right_arm_picker_2_coupler>
+            point3f physics:localPos0 = (0.011276, -2.220446e-16, -0.004104)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 53.633156
+            custom float urdf:limit:effort = 8.8
+        }
+
+        def PhysicsRevoluteJoint "right_arm_picker_2_push_rod_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 8.8
+            uniform token drive:angular:physics:type = "force"
+            float newton:mimicCoef1 = -1.0496
+            rel newton:mimicJoint = </movensys_manipulator/Physics/right_arm_picker_1_joint>
+            float newton:velocityLimit = 63.084396
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>
+            custom rel physics:body1
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>
+            point3f physics:localPos0 = (0.029365, -2.220446e-16, -0.022509)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -56.775955
+            float physics:upperLimit = 0
+            custom float urdf:limit:effort = 8.8
         }
 
         def PhysicsRevoluteJoint "left_arm_joint0" (
@@ -363,50 +815,50 @@ over "movensys_manipulator"
             custom float urdf:limit:effort = 79.79
         }
 
-        def PhysicsPrismaticJoint "left_arm_picker_1_joint" (
-            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:linear", "PhysicsJointStateAPI:linear"]
+        def PhysicsRevoluteJoint "left_arm_picker_1_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
         )
         {
-            float drive:linear:physics:damping = 3000
-            float drive:linear:physics:maxForce = 90
-            float drive:linear:physics:stiffness = 120000
-            uniform token drive:linear:physics:type = "force"
-            float newton:velocityLimit = 0.053
-            uniform token physics:axis = "X"
+            float drive:angular:physics:damping = 0.15838863
+            float drive:angular:physics:maxForce = 4.95
+            float drive:angular:physics:stiffness = 6.335545
+            uniform token drive:angular:physics:type = "force"
+            float newton:velocityLimit = 60.10327
+            uniform token physics:axis = "Y"
             custom rel physics:body0
             append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper>
             custom rel physics:body1
-            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1>
-            point3f physics:localPos0 = (0.0475, 0, 0.16754)
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link>
+            point3f physics:localPos0 = (0.015896, 0, 0.105856)
             point3f physics:localPos1 = (0, 0, 0)
-            quatf physics:localRot0 = (0, 0, -1, 0)
-            quatf physics:localRot1 = (0, 0, -1, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
             float physics:lowerLimit = 0
-            float physics:upperLimit = 0.0475
-            custom float urdf:limit:effort = 160
+            float physics:upperLimit = 54.092945
+            custom float urdf:limit:effort = 8.8
         }
 
-        def PhysicsPrismaticJoint "right_arm_picker_1_joint" (
-            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:linear", "PhysicsJointStateAPI:linear"]
+        def PhysicsRevoluteJoint "right_arm_picker_1_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
         )
         {
-            float drive:linear:physics:damping = 3000
-            float drive:linear:physics:maxForce = 90
-            float drive:linear:physics:stiffness = 120000
-            uniform token drive:linear:physics:type = "force"
-            float newton:velocityLimit = 0.053
-            uniform token physics:axis = "X"
+            float drive:angular:physics:damping = 0.15838863
+            float drive:angular:physics:maxForce = 4.95
+            float drive:angular:physics:stiffness = 6.335545
+            uniform token drive:angular:physics:type = "force"
+            float newton:velocityLimit = 60.10327
+            uniform token physics:axis = "Y"
             custom rel physics:body0
             append rel physics:body0 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper>
             custom rel physics:body1
-            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1>
-            point3f physics:localPos0 = (0.0475, 0, 0.16754)
+            append rel physics:body1 = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link>
+            point3f physics:localPos0 = (0.015896, 2.220446e-16, 0.105856)
             point3f physics:localPos1 = (0, 0, 0)
-            quatf physics:localRot0 = (0, 0, -1, 0)
-            quatf physics:localRot1 = (0, 0, -1, 0)
+            quatf physics:localRot0 = (2.7755576e-17, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
             float physics:lowerLimit = 0
-            float physics:upperLimit = 0.0475
-            custom float urdf:limit:effort = 160
+            float physics:upperLimit = 54.092945
+            custom float urdf:limit:effort = 8.8
         }
 
         def PhysicsFixedJoint "world_manipulator_to_column" (
@@ -499,8 +951,18 @@ over "movensys_manipulator"
                     </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5>,
                     </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6>,
                     </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper>,
-                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1>,
-                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1/left_arm_picker_1_coupler>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_outer_link>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker/left_arm_picker_1_push_rod>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2/left_arm_picker_2_coupler>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_outer_link>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>,
                     </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0>,
                     </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1>,
                     </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2>,
@@ -509,8 +971,18 @@ over "movensys_manipulator"
                     </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5>,
                     </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6>,
                     </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper>,
-                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1>,
-                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1/right_arm_picker_1_coupler>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_outer_link>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker/right_arm_picker_1_push_rod>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2/right_arm_picker_2_coupler>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_outer_link>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>,
+                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>,
                 ]
 
                 over "left_arm_link0" (
@@ -528,8 +1000,18 @@ over "movensys_manipulator"
                         </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5>,
                         </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6>,
                         </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper>,
-                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1>,
-                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1/left_arm_picker_1_coupler>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_outer_link>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker/left_arm_picker_1_push_rod>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2/left_arm_picker_2_coupler>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_outer_link>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>,
                     ]
                     float physics:mass = 1.8675212
                     quatf physics:principalAxes = (0.9923521, -0.001155114, 0.0036246392, -0.12338072)
@@ -548,8 +1030,18 @@ over "movensys_manipulator"
                             </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5>,
                             </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6>,
                             </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper>,
-                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1>,
-                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1/left_arm_picker_1_coupler>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_outer_link>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker/left_arm_picker_1_push_rod>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2/left_arm_picker_2_coupler>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_outer_link>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>,
                         ]
                         float physics:mass = 13.799347
                         quatf physics:principalAxes = (0.6073062, -0.36107147, -0.3644985, -0.6065867)
@@ -567,8 +1059,18 @@ over "movensys_manipulator"
                                 </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5>,
                                 </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6>,
                                 </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper>,
-                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1>,
-                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1/left_arm_picker_1_coupler>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_outer_link>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker/left_arm_picker_1_push_rod>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2/left_arm_picker_2_coupler>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_outer_link>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>,
                             ]
                             float physics:mass = 7.6008234
                             quatf physics:principalAxes = (0.7070313, 0.7042236, -0.046897702, 0.04445785)
@@ -585,8 +1087,18 @@ over "movensys_manipulator"
                                     </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5>,
                                     </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6>,
                                     </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper>,
-                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1>,
-                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1/left_arm_picker_1_coupler>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_outer_link>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker/left_arm_picker_1_push_rod>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2/left_arm_picker_2_coupler>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_outer_link>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>,
                                 ]
                                 float physics:mass = 3.3232222
                                 quatf physics:principalAxes = (0.5560095, 0.82922626, -0.03151421, 0.0473727)
@@ -602,8 +1114,18 @@ over "movensys_manipulator"
                                         </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5>,
                                         </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6>,
                                         </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper>,
-                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1>,
-                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1/left_arm_picker_1_coupler>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_outer_link>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker/left_arm_picker_1_push_rod>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2/left_arm_picker_2_coupler>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_outer_link>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>,
                                     ]
                                     float physics:mass = 2.6598935
                                     quatf physics:principalAxes = (0.17807838, 0.68343127, 0.685643, -0.1763617)
@@ -618,8 +1140,18 @@ over "movensys_manipulator"
                                         rel physics:filteredPairs = [
                                             </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6>,
                                             </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper>,
-                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1>,
-                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1/left_arm_picker_1_coupler>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_outer_link>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker/left_arm_picker_1_push_rod>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2/left_arm_picker_2_coupler>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_outer_link>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>,
                                         ]
                                         float physics:mass = 2.6363852
                                         quatf physics:principalAxes = (-0.0012922514, 0.7054479, 0.70488894, 0.07398071)
@@ -633,8 +1165,18 @@ over "movensys_manipulator"
                                             float3 physics:diagonalInertia = (0.00055826374, 0.00064552156, 0.00087351416)
                                             rel physics:filteredPairs = [
                                                 </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper>,
-                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1>,
-                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1/left_arm_picker_1_coupler>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_outer_link>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker/left_arm_picker_1_push_rod>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2/left_arm_picker_2_coupler>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_outer_link>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>,
                                             ]
                                             float physics:mass = 0.60020685
                                             quatf physics:principalAxes = (0.99982154, -0.018600643, -0.00063571223, -0.0032379536)
@@ -643,50 +1185,255 @@ over "movensys_manipulator"
                                                 prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
                                             )
                                             {
-                                                double[] newton:inertia = [0.001321, 0.001595, 0.0006342, -0.000003536, -0.000002097, -0.000003045]
+                                                double[] newton:inertia = [0.001036, 0.001251, 0.0004975, -0.000002774, -0.000001645, -0.000002389]
                                                 point3f physics:centerOfMass = (0, -0.0002, 0.05652)
-                                                float3 physics:diagonalInertia = (0.0006341839, 0.001320961, 0.0015950551)
+                                                float3 physics:diagonalInertia = (0.0004974874, 0.0010359695, 0.0012510432)
                                                 rel physics:filteredPairs = [
-                                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1>,
-                                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1/left_arm_picker_1_coupler>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_outer_link>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker/left_arm_picker_1_push_rod>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2/left_arm_picker_2_coupler>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_outer_link>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>,
                                                 ]
-                                                float physics:mass = 0.9
-                                                quatf physics:principalAxes = (-0.50318897, 0.4983329, 0.50322425, 0.49520758)
+                                                float physics:mass = 0.706
+                                                quatf physics:principalAxes = (-0.5031883, 0.4983343, 0.50322354, 0.49520758)
 
-                                                over "left_arm_picker_1" (
+                                                over "left_arm_picker_1_inner_link" (
                                                     prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
                                                 )
                                                 {
-                                                    double[] newton:inertia = [0.00001044, 0.00001117, 0.000005804, 0, 0.000003031, 0]
-                                                    point3f physics:centerOfMass = (0.01285, 0, -0.01366)
-                                                    float3 physics:diagonalInertia = (0.000004306232, 0.00001117, 0.000011937768)
-                                                    rel physics:filteredPairs = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2>
-                                                    float physics:mass = 0.05
-                                                    quatf physics:principalAxes = (-0.5277249, 0, 0.84941536, 0)
+                                                    double[] newton:inertia = [0.00001015, 0.000009618, 0.00001024, 0, -0.000004495, 0]
+                                                    point3f physics:centerOfMass = (0.01716, 0, 0.01706)
+                                                    float3 physics:diagonalInertia = (0.0000056997746, 0.000009618, 0.000014690225)
+                                                    rel physics:filteredPairs = [
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1/left_arm_picker_1_coupler>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_outer_link>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker/left_arm_picker_1_push_rod>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2/left_arm_picker_2_coupler>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_outer_link>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>,
+                                                    ]
+                                                    float physics:mass = 0.03
+                                                    quatf physics:principalAxes = (0.9248344, -6.00228e-17, -0.38037005, -1.9360758e-16)
 
-                                                    over "box" (
-                                                        prepend apiSchemas = ["NewtonCollisionAPI", "MaterialBindingAPI"]
+                                                    over "left_arm_picker_1" (
+                                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
                                                     )
                                                     {
-                                                        rel material:binding:physics = </movensys_manipulator/Physics/pad_rubber>
+                                                        double[] newton:inertia = [0.00001044, 0.00001117, 0.000005804, 0, 0.000003031, 0]
+                                                        point3f physics:centerOfMass = (0.00536, 0, 0.00934)
+                                                        float3 physics:diagonalInertia = (0.000004306232, 0.00001117, 0.000011937768)
+                                                        rel physics:filteredPairs = [
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_inner_link/left_arm_picker_1/left_arm_picker_1_coupler>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_outer_link>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker/left_arm_picker_1_push_rod>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2/left_arm_picker_2_coupler>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_outer_link>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>,
+                                                        ]
+                                                        float physics:mass = 0.05
+                                                        quatf physics:principalAxes = (-0.5277249, 0, 0.84941536, 0)
+
+                                                        over "left_arm_picker_1_coupler" (
+                                                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                                                        )
+                                                        {
+                                                            double[] newton:inertia = [0.000008836, 0.000008618, 0.000002621, 0, -0.000002654, 0]
+                                                            point3f physics:centerOfMass = (-0.01072, 0, -0.02911)
+                                                            float3 physics:diagonalInertia = (0.0000016419034, 0.000008618, 0.000009815097)
+                                                            rel physics:filteredPairs = [
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_outer_link>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker/left_arm_picker_1_push_rod>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2/left_arm_picker_2_coupler>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_outer_link>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>,
+                                                            ]
+                                                            float physics:mass = 0.021
+                                                            quatf physics:principalAxes = (0.82039994, 0, -0.5717901, -1.1586198e-16)
+                                                        }
+
+                                                        over "box" (
+                                                            prepend apiSchemas = ["NewtonCollisionAPI", "MaterialBindingAPI"]
+                                                        )
+                                                        {
+                                                            rel material:binding:physics = </movensys_manipulator/Physics/pad_rubber>
+                                                        }
                                                     }
                                                 }
 
-                                                over "left_arm_picker_2" (
-                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                                over "left_arm_picker_1_outer_link" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
                                                 )
                                                 {
-                                                    double[] newton:inertia = [0.00001044, 0.00001117, 0.000005804, 0, 0.000003031, 0]
-                                                    point3f physics:centerOfMass = (0.01285, 0, -0.01366)
-                                                    float3 physics:diagonalInertia = (0.000004306232, 0.00001117, 0.000011937768)
-                                                    float physics:mass = 0.05
-                                                    quatf physics:principalAxes = (-0.5277249, 0, 0.84941536, 0)
+                                                    double[] newton:inertia = [0.000002889, 0.000005347, 0.000002943, 0, -0.000002517, 0]
+                                                    point3f physics:centerOfMass = (0.01793, 0, 0.01774)
+                                                    float3 physics:diagonalInertia = (3.9885518e-7, 0.000005347, 0.000005433145)
+                                                    rel physics:filteredPairs = [
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker/left_arm_picker_1_push_rod>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2/left_arm_picker_2_coupler>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_outer_link>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>,
+                                                    ]
+                                                    float physics:mass = 0.018
+                                                    quatf physics:principalAxes = (0.92490244, 0, -0.38020453, -0)
+                                                }
 
-                                                    over "box" (
-                                                        prepend apiSchemas = ["NewtonCollisionAPI", "MaterialBindingAPI"]
+                                                over "left_arm_picker_1_rocker" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                                                )
+                                                {
+                                                    double[] newton:inertia = [0.000002229, 0.000002067, 0.000002703, 0, 8.788e-7, 0]
+                                                    point3f physics:centerOfMass = (0.01468, 0, -0.01129)
+                                                    float3 physics:diagonalInertia = (0.0000015558031, 0.000002067, 0.000003376197)
+                                                    rel physics:filteredPairs = [
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_1_rocker/left_arm_picker_1_push_rod>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2/left_arm_picker_2_coupler>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_outer_link>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>,
+                                                    ]
+                                                    float physics:mass = 0.011
+                                                    quatf physics:principalAxes = (0.9470602, 0, 0.321056, 0)
+
+                                                    over "left_arm_picker_1_push_rod" (
+                                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
                                                     )
                                                     {
-                                                        rel material:binding:physics = </movensys_manipulator/Physics/pad_rubber>
+                                                        double[] newton:inertia = [0.000002664, 0.000002631, 0.000002227, 0, -9.743e-7, 0]
+                                                        point3f physics:centerOfMass = (-0.00826, 0, -0.0125)
+                                                        float3 physics:diagonalInertia = (0.0000014469997, 0.000002631, 0.0000034440002)
+                                                        rel physics:filteredPairs = [
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2/left_arm_picker_2_coupler>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_outer_link>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>,
+                                                        ]
+                                                        float physics:mass = 0.017
+                                                        quatf physics:principalAxes = (0.90137917, 0, -0.43303075, -0)
+                                                    }
+                                                }
+
+                                                over "left_arm_picker_2_inner_link" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                                                )
+                                                {
+                                                    double[] newton:inertia = [0.00001015, 0.000009618, 0.00001024, 0, -0.000004495, 0]
+                                                    point3f physics:centerOfMass = (0.01716, 0, 0.01706)
+                                                    float3 physics:diagonalInertia = (0.0000056997746, 0.000009618, 0.000014690225)
+                                                    rel physics:filteredPairs = [
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2/left_arm_picker_2_coupler>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_outer_link>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>,
+                                                    ]
+                                                    float physics:mass = 0.03
+                                                    quatf physics:principalAxes = (0.9248344, -6.00228e-17, -0.38037005, -1.9360758e-16)
+
+                                                    over "left_arm_picker_2" (
+                                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                                                    )
+                                                    {
+                                                        double[] newton:inertia = [0.00001044, 0.00001117, 0.000005804, 0, 0.000003031, 0]
+                                                        point3f physics:centerOfMass = (0.00536, 0, 0.00934)
+                                                        float3 physics:diagonalInertia = (0.000004306232, 0.00001117, 0.000011937768)
+                                                        rel physics:filteredPairs = [
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_inner_link/left_arm_picker_2/left_arm_picker_2_coupler>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_outer_link>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>,
+                                                        ]
+                                                        float physics:mass = 0.05
+                                                        quatf physics:principalAxes = (-0.5277249, 0, 0.84941536, 0)
+
+                                                        over "left_arm_picker_2_coupler" (
+                                                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                                                        )
+                                                        {
+                                                            double[] newton:inertia = [0.000008836, 0.000008618, 0.000002621, 0, -0.000002654, 0]
+                                                            point3f physics:centerOfMass = (-0.01072, 0, -0.02911)
+                                                            float3 physics:diagonalInertia = (0.0000016419034, 0.000008618, 0.000009815097)
+                                                            rel physics:filteredPairs = [
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_outer_link>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>,
+                                                            ]
+                                                            float physics:mass = 0.021
+                                                            quatf physics:principalAxes = (0.82039994, 0, -0.5717901, -1.1586198e-16)
+                                                        }
+
+                                                        over "box" (
+                                                            prepend apiSchemas = ["NewtonCollisionAPI", "MaterialBindingAPI"]
+                                                        )
+                                                        {
+                                                            rel material:binding:physics = </movensys_manipulator/Physics/pad_rubber>
+                                                        }
+                                                    }
+                                                }
+
+                                                over "left_arm_picker_2_outer_link" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                                                )
+                                                {
+                                                    double[] newton:inertia = [0.000002889, 0.000005347, 0.000002943, 0, -0.000002517, 0]
+                                                    point3f physics:centerOfMass = (0.01793, 0, 0.01774)
+                                                    float3 physics:diagonalInertia = (3.9885518e-7, 0.000005347, 0.000005433145)
+                                                    rel physics:filteredPairs = [
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>,
+                                                    ]
+                                                    float physics:mass = 0.018
+                                                    quatf physics:principalAxes = (0.92490244, 0, -0.38020453, -0)
+                                                }
+
+                                                over "left_arm_picker_2_rocker" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                                                )
+                                                {
+                                                    double[] newton:inertia = [0.000002229, 0.000002067, 0.000002703, 0, 8.788e-7, 0]
+                                                    point3f physics:centerOfMass = (0.01468, 0, -0.01129)
+                                                    float3 physics:diagonalInertia = (0.0000015558031, 0.000002067, 0.000003376197)
+                                                    rel physics:filteredPairs = </movensys_manipulator/Geometry/world_manipulator/column/left_arm_link0/left_arm_link1/left_arm_link2/left_arm_link3/left_arm_link4/left_arm_link5/left_arm_link6/left_arm_gripper/left_arm_picker_2_rocker/left_arm_picker_2_push_rod>
+                                                    float physics:mass = 0.011
+                                                    quatf physics:principalAxes = (0.9470602, 0, 0.321056, 0)
+
+                                                    over "left_arm_picker_2_push_rod" (
+                                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                                    )
+                                                    {
+                                                        double[] newton:inertia = [0.000002664, 0.000002631, 0.000002227, 0, -9.743e-7, 0]
+                                                        point3f physics:centerOfMass = (-0.00826, 0, -0.0125)
+                                                        float3 physics:diagonalInertia = (0.0000014469997, 0.000002631, 0.0000034440002)
+                                                        float physics:mass = 0.017
+                                                        quatf physics:principalAxes = (0.90137917, 0, -0.43303075, -0)
                                                     }
                                                 }
                                             }
@@ -713,8 +1460,18 @@ over "movensys_manipulator"
                         </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5>,
                         </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6>,
                         </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper>,
-                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1>,
-                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1/right_arm_picker_1_coupler>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_outer_link>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker/right_arm_picker_1_push_rod>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2/right_arm_picker_2_coupler>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_outer_link>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>,
+                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>,
                     ]
                     float physics:mass = 1.8675212
                     quatf physics:principalAxes = (0.9923521, -0.001155114, 0.0036246392, -0.12338072)
@@ -733,8 +1490,18 @@ over "movensys_manipulator"
                             </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5>,
                             </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6>,
                             </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper>,
-                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1>,
-                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1/right_arm_picker_1_coupler>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_outer_link>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker/right_arm_picker_1_push_rod>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2/right_arm_picker_2_coupler>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_outer_link>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>,
+                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>,
                         ]
                         float physics:mass = 13.799347
                         quatf physics:principalAxes = (0.6073062, -0.36107147, -0.3644985, -0.6065867)
@@ -752,8 +1519,18 @@ over "movensys_manipulator"
                                 </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5>,
                                 </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6>,
                                 </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper>,
-                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1>,
-                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1/right_arm_picker_1_coupler>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_outer_link>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker/right_arm_picker_1_push_rod>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2/right_arm_picker_2_coupler>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_outer_link>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>,
+                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>,
                             ]
                             float physics:mass = 7.6008234
                             quatf physics:principalAxes = (0.7070313, 0.7042236, -0.046897702, 0.04445785)
@@ -770,8 +1547,18 @@ over "movensys_manipulator"
                                     </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5>,
                                     </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6>,
                                     </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper>,
-                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1>,
-                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1/right_arm_picker_1_coupler>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_outer_link>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker/right_arm_picker_1_push_rod>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2/right_arm_picker_2_coupler>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_outer_link>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>,
+                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>,
                                 ]
                                 float physics:mass = 3.3232222
                                 quatf physics:principalAxes = (0.5560095, 0.82922626, -0.03151421, 0.0473727)
@@ -787,8 +1574,18 @@ over "movensys_manipulator"
                                         </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5>,
                                         </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6>,
                                         </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper>,
-                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1>,
-                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1/right_arm_picker_1_coupler>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_outer_link>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker/right_arm_picker_1_push_rod>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2/right_arm_picker_2_coupler>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_outer_link>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>,
+                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>,
                                     ]
                                     float physics:mass = 2.6598935
                                     quatf physics:principalAxes = (0.17807838, 0.68343127, 0.685643, -0.1763617)
@@ -803,8 +1600,18 @@ over "movensys_manipulator"
                                         rel physics:filteredPairs = [
                                             </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6>,
                                             </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper>,
-                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1>,
-                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1/right_arm_picker_1_coupler>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_outer_link>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker/right_arm_picker_1_push_rod>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2/right_arm_picker_2_coupler>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_outer_link>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>,
+                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>,
                                         ]
                                         float physics:mass = 2.6363852
                                         quatf physics:principalAxes = (-0.0012922514, 0.7054479, 0.70488894, 0.07398071)
@@ -818,8 +1625,18 @@ over "movensys_manipulator"
                                             float3 physics:diagonalInertia = (0.00055826374, 0.00064552156, 0.00087351416)
                                             rel physics:filteredPairs = [
                                                 </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper>,
-                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1>,
-                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1/right_arm_picker_1_coupler>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_outer_link>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker/right_arm_picker_1_push_rod>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2/right_arm_picker_2_coupler>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_outer_link>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>,
+                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>,
                                             ]
                                             float physics:mass = 0.60020685
                                             quatf physics:principalAxes = (0.99982154, -0.018600643, -0.00063571223, -0.0032379536)
@@ -828,50 +1645,255 @@ over "movensys_manipulator"
                                                 prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
                                             )
                                             {
-                                                double[] newton:inertia = [0.001321, 0.001595, 0.0006342, -0.000003536, -0.000002097, -0.000003045]
+                                                double[] newton:inertia = [0.001036, 0.001251, 0.0004975, -0.000002774, -0.000001645, -0.000002389]
                                                 point3f physics:centerOfMass = (0, -0.0002, 0.05652)
-                                                float3 physics:diagonalInertia = (0.0006341839, 0.001320961, 0.0015950551)
+                                                float3 physics:diagonalInertia = (0.0004974874, 0.0010359695, 0.0012510432)
                                                 rel physics:filteredPairs = [
-                                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1>,
-                                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1/right_arm_picker_1_coupler>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_outer_link>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker/right_arm_picker_1_push_rod>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2/right_arm_picker_2_coupler>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_outer_link>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>,
+                                                    </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>,
                                                 ]
-                                                float physics:mass = 0.9
-                                                quatf physics:principalAxes = (-0.50318897, 0.4983329, 0.50322425, 0.49520758)
+                                                float physics:mass = 0.706
+                                                quatf physics:principalAxes = (-0.5031883, 0.4983343, 0.50322354, 0.49520758)
 
-                                                over "right_arm_picker_1" (
+                                                over "right_arm_picker_1_inner_link" (
                                                     prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
                                                 )
                                                 {
-                                                    double[] newton:inertia = [0.00001044, 0.00001117, 0.000005804, 0, 0.000003031, 0]
-                                                    point3f physics:centerOfMass = (0.01285, 0, -0.01366)
-                                                    float3 physics:diagonalInertia = (0.000004306232, 0.00001117, 0.000011937768)
-                                                    rel physics:filteredPairs = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2>
-                                                    float physics:mass = 0.05
-                                                    quatf physics:principalAxes = (-0.5277249, 0, 0.84941536, 0)
+                                                    double[] newton:inertia = [0.00001015, 0.000009618, 0.00001024, 0, -0.000004495, 0]
+                                                    point3f physics:centerOfMass = (0.01716, 0, 0.01706)
+                                                    float3 physics:diagonalInertia = (0.0000056997746, 0.000009618, 0.000014690225)
+                                                    rel physics:filteredPairs = [
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1/right_arm_picker_1_coupler>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_outer_link>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker/right_arm_picker_1_push_rod>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2/right_arm_picker_2_coupler>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_outer_link>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>,
+                                                    ]
+                                                    float physics:mass = 0.03
+                                                    quatf physics:principalAxes = (0.9248344, -6.00228e-17, -0.38037005, -1.9360758e-16)
 
-                                                    over "box" (
-                                                        prepend apiSchemas = ["NewtonCollisionAPI", "MaterialBindingAPI"]
+                                                    over "right_arm_picker_1" (
+                                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
                                                     )
                                                     {
-                                                        rel material:binding:physics = </movensys_manipulator/Physics/pad_rubber>
+                                                        double[] newton:inertia = [0.00001044, 0.00001117, 0.000005804, 0, 0.000003031, 0]
+                                                        point3f physics:centerOfMass = (0.00536, 0, 0.00934)
+                                                        float3 physics:diagonalInertia = (0.000004306232, 0.00001117, 0.000011937768)
+                                                        rel physics:filteredPairs = [
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_inner_link/right_arm_picker_1/right_arm_picker_1_coupler>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_outer_link>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker/right_arm_picker_1_push_rod>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2/right_arm_picker_2_coupler>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_outer_link>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>,
+                                                        ]
+                                                        float physics:mass = 0.05
+                                                        quatf physics:principalAxes = (-0.5277249, 0, 0.84941536, 0)
+
+                                                        over "right_arm_picker_1_coupler" (
+                                                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                                                        )
+                                                        {
+                                                            double[] newton:inertia = [0.000008836, 0.000008618, 0.000002621, 0, -0.000002654, 0]
+                                                            point3f physics:centerOfMass = (-0.01072, 0, -0.02911)
+                                                            float3 physics:diagonalInertia = (0.0000016419034, 0.000008618, 0.000009815097)
+                                                            rel physics:filteredPairs = [
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_outer_link>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker/right_arm_picker_1_push_rod>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2/right_arm_picker_2_coupler>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_outer_link>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>,
+                                                            ]
+                                                            float physics:mass = 0.021
+                                                            quatf physics:principalAxes = (0.82039994, 0, -0.5717901, -1.1586198e-16)
+                                                        }
+
+                                                        over "box" (
+                                                            prepend apiSchemas = ["NewtonCollisionAPI", "MaterialBindingAPI"]
+                                                        )
+                                                        {
+                                                            rel material:binding:physics = </movensys_manipulator/Physics/pad_rubber>
+                                                        }
                                                     }
                                                 }
 
-                                                over "right_arm_picker_2" (
-                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                                over "right_arm_picker_1_outer_link" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
                                                 )
                                                 {
-                                                    double[] newton:inertia = [0.00001044, 0.00001117, 0.000005804, 0, 0.000003031, 0]
-                                                    point3f physics:centerOfMass = (0.01285, 0, -0.01366)
-                                                    float3 physics:diagonalInertia = (0.000004306232, 0.00001117, 0.000011937768)
-                                                    float physics:mass = 0.05
-                                                    quatf physics:principalAxes = (-0.5277249, 0, 0.84941536, 0)
+                                                    double[] newton:inertia = [0.000002889, 0.000005347, 0.000002943, 0, -0.000002517, 0]
+                                                    point3f physics:centerOfMass = (0.01793, 0, 0.01774)
+                                                    float3 physics:diagonalInertia = (3.9885518e-7, 0.000005347, 0.000005433145)
+                                                    rel physics:filteredPairs = [
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker/right_arm_picker_1_push_rod>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2/right_arm_picker_2_coupler>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_outer_link>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>,
+                                                    ]
+                                                    float physics:mass = 0.018
+                                                    quatf physics:principalAxes = (0.92490244, 0, -0.38020453, -0)
+                                                }
 
-                                                    over "box" (
-                                                        prepend apiSchemas = ["NewtonCollisionAPI", "MaterialBindingAPI"]
+                                                over "right_arm_picker_1_rocker" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                                                )
+                                                {
+                                                    double[] newton:inertia = [0.000002229, 0.000002067, 0.000002703, 0, 8.788e-7, 0]
+                                                    point3f physics:centerOfMass = (0.01468, 0, -0.01129)
+                                                    float3 physics:diagonalInertia = (0.0000015558031, 0.000002067, 0.000003376197)
+                                                    rel physics:filteredPairs = [
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_1_rocker/right_arm_picker_1_push_rod>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2/right_arm_picker_2_coupler>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_outer_link>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>,
+                                                    ]
+                                                    float physics:mass = 0.011
+                                                    quatf physics:principalAxes = (0.9470602, 0, 0.321056, 0)
+
+                                                    over "right_arm_picker_1_push_rod" (
+                                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
                                                     )
                                                     {
-                                                        rel material:binding:physics = </movensys_manipulator/Physics/pad_rubber>
+                                                        double[] newton:inertia = [0.000002664, 0.000002631, 0.000002227, 0, -9.743e-7, 0]
+                                                        point3f physics:centerOfMass = (-0.00826, 0, -0.0125)
+                                                        float3 physics:diagonalInertia = (0.0000014469997, 0.000002631, 0.0000034440002)
+                                                        rel physics:filteredPairs = [
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2/right_arm_picker_2_coupler>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_outer_link>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>,
+                                                        ]
+                                                        float physics:mass = 0.017
+                                                        quatf physics:principalAxes = (0.90137917, 0, -0.43303075, -0)
+                                                    }
+                                                }
+
+                                                over "right_arm_picker_2_inner_link" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                                                )
+                                                {
+                                                    double[] newton:inertia = [0.00001015, 0.000009618, 0.00001024, 0, -0.000004495, 0]
+                                                    point3f physics:centerOfMass = (0.01716, 0, 0.01706)
+                                                    float3 physics:diagonalInertia = (0.0000056997746, 0.000009618, 0.000014690225)
+                                                    rel physics:filteredPairs = [
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2/right_arm_picker_2_coupler>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_outer_link>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>,
+                                                    ]
+                                                    float physics:mass = 0.03
+                                                    quatf physics:principalAxes = (0.9248344, -6.00228e-17, -0.38037005, -1.9360758e-16)
+
+                                                    over "right_arm_picker_2" (
+                                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                                                    )
+                                                    {
+                                                        double[] newton:inertia = [0.00001044, 0.00001117, 0.000005804, 0, 0.000003031, 0]
+                                                        point3f physics:centerOfMass = (0.00536, 0, 0.00934)
+                                                        float3 physics:diagonalInertia = (0.000004306232, 0.00001117, 0.000011937768)
+                                                        rel physics:filteredPairs = [
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_inner_link/right_arm_picker_2/right_arm_picker_2_coupler>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_outer_link>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>,
+                                                            </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>,
+                                                        ]
+                                                        float physics:mass = 0.05
+                                                        quatf physics:principalAxes = (-0.5277249, 0, 0.84941536, 0)
+
+                                                        over "right_arm_picker_2_coupler" (
+                                                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                                                        )
+                                                        {
+                                                            double[] newton:inertia = [0.000008836, 0.000008618, 0.000002621, 0, -0.000002654, 0]
+                                                            point3f physics:centerOfMass = (-0.01072, 0, -0.02911)
+                                                            float3 physics:diagonalInertia = (0.0000016419034, 0.000008618, 0.000009815097)
+                                                            rel physics:filteredPairs = [
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_outer_link>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>,
+                                                                </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>,
+                                                            ]
+                                                            float physics:mass = 0.021
+                                                            quatf physics:principalAxes = (0.82039994, 0, -0.5717901, -1.1586198e-16)
+                                                        }
+
+                                                        over "box" (
+                                                            prepend apiSchemas = ["NewtonCollisionAPI", "MaterialBindingAPI"]
+                                                        )
+                                                        {
+                                                            rel material:binding:physics = </movensys_manipulator/Physics/pad_rubber>
+                                                        }
+                                                    }
+                                                }
+
+                                                over "right_arm_picker_2_outer_link" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                                                )
+                                                {
+                                                    double[] newton:inertia = [0.000002889, 0.000005347, 0.000002943, 0, -0.000002517, 0]
+                                                    point3f physics:centerOfMass = (0.01793, 0, 0.01774)
+                                                    float3 physics:diagonalInertia = (3.9885518e-7, 0.000005347, 0.000005433145)
+                                                    rel physics:filteredPairs = [
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker>,
+                                                        </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>,
+                                                    ]
+                                                    float physics:mass = 0.018
+                                                    quatf physics:principalAxes = (0.92490244, 0, -0.38020453, -0)
+                                                }
+
+                                                over "right_arm_picker_2_rocker" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsFilteredPairsAPI"]
+                                                )
+                                                {
+                                                    double[] newton:inertia = [0.000002229, 0.000002067, 0.000002703, 0, 8.788e-7, 0]
+                                                    point3f physics:centerOfMass = (0.01468, 0, -0.01129)
+                                                    float3 physics:diagonalInertia = (0.0000015558031, 0.000002067, 0.000003376197)
+                                                    rel physics:filteredPairs = </movensys_manipulator/Geometry/world_manipulator/column/right_arm_link0/right_arm_link1/right_arm_link2/right_arm_link3/right_arm_link4/right_arm_link5/right_arm_link6/right_arm_gripper/right_arm_picker_2_rocker/right_arm_picker_2_push_rod>
+                                                    float physics:mass = 0.011
+                                                    quatf physics:principalAxes = (0.9470602, 0, 0.321056, 0)
+
+                                                    over "right_arm_picker_2_push_rod" (
+                                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                                    )
+                                                    {
+                                                        double[] newton:inertia = [0.000002664, 0.000002631, 0.000002227, 0, -9.743e-7, 0]
+                                                        point3f physics:centerOfMass = (-0.00826, 0, -0.0125)
+                                                        float3 physics:diagonalInertia = (0.0000014469997, 0.000002631, 0.0000034440002)
+                                                        float physics:mass = 0.017
+                                                        quatf physics:principalAxes = (0.90137917, 0, -0.43303075, -0)
                                                     }
                                                 }
                                             }

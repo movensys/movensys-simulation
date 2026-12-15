@@ -1,7 +1,7 @@
 # Bi-manual Indy7 Cell (`indy7_bimanual`)
 
 Two Neuromeka Indy7 v3 arms mounted sideways on a column above a table, each
-with a two-finger gripper, as one robot with sixteen joints. The scenes connect
+with a two-finger gripper whose linkage moves, as one robot with 36 joints. The scenes connect
 to the `indy7_bimanual` model of
 [`movensys-manipulator`](https://github.com/movensys/movensys-manipulator), so
 MoveIt 2 can plan and execute for the left arm, the right arm or both together,
@@ -45,8 +45,8 @@ These scenes are simulation only. There are no HIL or real-robot variants.
 6. Close and open a gripper. `true` closes and `false` opens. Use
    `/wmx/left_arm/set_gripper` for the left arm.
    ```
-   mros ros2 service call /wmx/right_arm/set_gripper std_srvs/srv/SetBool "{data: true}"
-   mros ros2 service call /wmx/right_arm/set_gripper std_srvs/srv/SetBool "{data: false}"
+   mros ros2 service call /wmx/right_arm/set_gripper std_srvs/srv/SetBool '"{data: true}"'
+   mros ros2 service call /wmx/right_arm/set_gripper std_srvs/srv/SetBool '"{data: false}"'
    ```
    Call it when the arm has stopped, about a second after a motion is reported
    as finished. See [Physics](#physics).
@@ -66,21 +66,23 @@ Both scenes carry the same two action graphs, `/Graph/ROS_Clock` and
 | Topic            | Type                     | Direction  | Content                                              |
 |------------------|--------------------------|------------|------------------------------------------------------|
 | `/clock`         | `rosgraph_msgs/Clock`    | published  | Simulation time, once per frame                      |
-| `/joint_states`  | `sensor_msgs/JointState` | published  | All sixteen joints, stamped with simulation time     |
+| `/joint_states`  | `sensor_msgs/JointState` | published  | All 36 joints, stamped with simulation time          |
 | `/joint_command` | `sensor_msgs/JointState` | subscribed | Position targets, and velocity targets if given      |
 
 - The arm joints are `left_arm_joint0` … `left_arm_joint5` and `right_arm_joint0` …
   `right_arm_joint5`, in radians.
-- The finger joints are `left_arm_picker_1_joint`, `left_arm_picker_2_joint`,
-  `right_arm_picker_1_joint` and `right_arm_picker_2_joint`. A value is how far
-  each finger has moved towards the other, in metres: 0 is open, with 95 mm
-  between the pads, and 0.0475 is closed. `picker_2_joint` always follows
-  `picker_1_joint` of its gripper, so a target for it alone does nothing.
+- `left_arm_picker_1_joint` and `right_arm_picker_1_joint` drive the grippers.
+  A value is the angle, in radians, of the bars that carry the fingers: 0 is
+  open, with 95 mm between the pads, and 0.9441 is closed. Pads `w` mm apart
+  need `0.7908 - asin((w - 16.8) / 110)`.
+- Each gripper has eleven more joints, `<arm>_picker_2_joint` and
+  `<arm>_picker_<1|2>_<finger|outer_link|rocker|coupler|push_rod>_joint`. They
+  always follow `picker_1_joint` of their gripper, so a target for one of them
+  does nothing.
 - A command is applied by joint name and may name any of the joints. Joints it
   does not name keep their targets. Each bridge names the six joints of its arm
-  and the two finger joints of its gripper.
-- Isaac Sim publishes positions rounded to four decimals: 0.1 mrad for an arm
-  joint and 0.1 mm for a finger.
+  and `picker_1_joint` and `picker_2_joint` of its gripper.
+- Isaac Sim publishes positions rounded to four decimals, which is 0.1 mrad.
 - The scene takes one command message per frame, in the order they arrive, and
   keeps up to ten waiting. Two arms sending waypoints a few frames apart fit
   easily. A stream of more than 60 messages per second would fall behind.
@@ -106,7 +108,8 @@ cell and is only drawn. `/World/CellColliders` holds the boxes that stand in for
 the table and the two emergency-stop buttons in the physics.
 
 In the `ready` pose each gripper points straight down, with its grasp point,
-midway between the pads, 0.25 m above the table at (±0.25, −0.15). The left
+where the pads meet when the gripper closes, 0.25 m above the table at
+(±0.25, −0.15). The left
 gripper is then above the crate and the right one above the tray, and the
 fingers move along X.
 
@@ -121,13 +124,21 @@ fingers move along X.
   planning keeps the arms clear of those.
 - Each arm link collides as the convex hull of its collision mesh, so contact can
   start a little before the drawn surfaces meet. A gripper collides as a hull of
-  its housing, a hull of the linkage on each side and, for each finger, a hull
-  of the finger block and a box for the pad.
-- A gripper closes or opens in just under a second. Each finger presses with
-  45 N, the lowest setting of the DH-Robotics AG-160-95 it is modelled on, and a
-  closing gripper stops at what it meets and holds it. One drive moves both
-  fingers. The fingers slide on a straight line; the linkage is drawn as it
-  stands when the gripper is open and does not move.
+  its housing and, on each side, hulls of the two bars that carry the finger, of
+  the coupler and of the finger block, and a box for the pad.
+- A gripper closes or opens in just under a second, and a closing gripper stops
+  at what it meets and holds it. One drive moves the whole linkage of a
+  gripper.
+- Each finger hangs on two parallel bars and keeps its direction while it
+  swings inwards. The pads move on an arc: when they meet they are 15.7 mm
+  further from the flange than when the gripper is open.
+- Each finger presses with 45 N on anything up to 40 mm wide. That is the
+  lowest setting of the DH-Robotics AG-160-95 the gripper is modelled on. The
+  drive's torque is limited, so wider things are held harder: 49 N at 60 mm and
+  up to 64 N near the full opening.
+- Rocker, coupler and push rod turn in fixed proportion to the bars that carry
+  the finger. In the real linkage the proportions change a little on the way,
+  so the pin the three share is drawn up to 0.6 mm from the rocker's bore.
 - The pads are rubber: friction 1.0 static and 0.8 dynamic, and contact that
   gives, so a pad sinks about 0.6 mm into the cap of a bottle. A held bottle
   stays in place up to a pull of about 18 N. It can shift by some 0.15 mm
@@ -147,7 +158,7 @@ fingers move along X.
 - Opening a gripper part of the way. The service opens or closes it completely,
   and an open gripper is too wide to come down around one bottle in the full
   crate, where the caps are 16 mm apart and a pad is 12 mm thick.
-  `/joint_command` itself takes any finger position.
+  `/joint_command` itself takes any angle for `picker_1_joint`.
 - Cameras, and topics for the poses of the objects.
 - A packing task. The scenes provide the cell; nothing moves the bottles yet.
 
@@ -169,8 +180,8 @@ Everything here except this file is generated. The generator is
 `build_robot.py` imports the robot from the xacro of `movensys-manipulator`,
 `build_ros_scene.py` writes this folder and `check_ros_scene.py` tests a scene.
 Change the generator and run it again, not the files here. This version was
-generated from `movensys-manipulator` commit `86cd3d7` with the gripper changes
-on top of it, which were not committed at the time.
+generated from `movensys-manipulator` commit `801408e` with the moving gripper
+linkage on top of it, which was not committed at the time.
 
 Unlike the Dobot folders, the robot asset has the layout of the Isaac Sim 6.2
 URDF importer: `movensys_manipulator.usda` with a `payloads/` folder and a
@@ -190,5 +201,5 @@ BSD-3-Clause. The visual meshes were reduced in triangle count on the way; see
 The gripper geometry is converted from the gripper mesh of the Dobot CR3A model
 in `movensys-manipulator`
 (`movensys_manipulator_description/urdf/dobot_cr3a/assets/gripper.STL`), split
-into a housing and two fingers. No source or licence is recorded for that mesh.
+into a housing, two fingers and the bars of the linkage. No source or licence is recorded for that mesh.
 The same README describes the split.

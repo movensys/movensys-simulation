@@ -23,7 +23,7 @@ def Xform "movensys_manipulator" (
     kind = "component"
 )
 {
-    float3[] extentsHint = [(-1.4589187, -0.41168225, 0.8), (1.4589217, 0.40309915, 1.6640041), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-1.4497609, -0.4011168, 0.8), (1.4497639, 0.40309915, 1.6632403)]
+    float3[] extentsHint = [(-1.458916, -0.411681, 0.8), (1.458919, 0.40309915, 1.6640041), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-1.4497609, -0.40111554, 0.8), (1.4497639, 0.40309915, 1.6632403)]
 
     def Scope "Materials"
     {
@@ -323,16 +323,16 @@ def Xform "movensys_manipulator" (
                                                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                                                 }
 
-                                                def Xform "left_arm_picker_1"
+                                                def Xform "left_arm_picker_1_inner_link"
                                                 {
                                                     quatf xformOp:orient = (1, 0, 0, 0)
                                                     float3 xformOp:scale = (1, 1, 1)
-                                                    double3 xformOp:translate = (0.0475, 0, 0.16754)
+                                                    double3 xformOp:translate = (0.015896, 0, 0.105856)
                                                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-                                                    def Xform "gripper_finger" (
+                                                    def Xform "gripper_inner_link" (
                                                         instanceable = true
-                                                        prepend references = @./instances.usda@</Instances/gripper_finger>
+                                                        prepend references = @./instances.usda@</Instances/gripper_inner_link>
                                                     )
                                                     {
                                                         quatd xformOp:orient = (1, 0, 0, 0)
@@ -341,25 +341,93 @@ def Xform "movensys_manipulator" (
                                                         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                                                     }
 
-                                                    def Cube "box" (
-                                                        prepend apiSchemas = ["PhysicsCollisionAPI"]
-                                                    )
+                                                    def Xform "left_arm_picker_1"
                                                     {
-                                                        float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
-                                                        uniform token purpose = "guide"
-                                                        double size = 1
                                                         quatf xformOp:orient = (1, 0, 0, 0)
-                                                        float3 xformOp:scale = (0.012, 0.021, 0.034)
-                                                        double3 xformOp:translate = (0.006, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0391, 0, 0.038681)
                                                         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "gripper_finger" (
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/gripper_finger>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "left_arm_picker_1_coupler"
+                                                        {
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.011276, 0, -0.004104)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "gripper_coupler" (
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/gripper_coupler>
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "gripper_coupler_1" (
+                                                                displayName = "gripper_coupler"
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/gripper_coupler_1>
+                                                                uiHints = {
+                                                                    string displayName = "gripper_coupler"
+                                                                }
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+                                                        }
+
+                                                        def Cube "box" (
+                                                            prepend apiSchemas = ["PhysicsCollisionAPI"]
+                                                        )
+                                                        {
+                                                            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                                            uniform token purpose = "guide"
+                                                            double size = 1
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (0.012, 0.021, 0.034)
+                                                            double3 xformOp:translate = (-0.001496, 0, 0.023003)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "gripper_finger_1" (
+                                                            displayName = "gripper_finger"
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/gripper_finger_1>
+                                                            uiHints = {
+                                                                string displayName = "gripper_finger"
+                                                            }
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
                                                     }
 
-                                                    def Xform "gripper_finger_1" (
-                                                        displayName = "gripper_finger"
+                                                    def Xform "gripper_inner_link_1" (
+                                                        displayName = "gripper_inner_link"
                                                         instanceable = true
-                                                        prepend references = @./instances.usda@</Instances/gripper_finger_1>
+                                                        prepend references = @./instances.usda@</Instances/gripper_inner_link_1>
                                                         uiHints = {
-                                                            string displayName = "gripper_finger"
+                                                            string displayName = "gripper_inner_link"
                                                         }
                                                     )
                                                     {
@@ -370,16 +438,16 @@ def Xform "movensys_manipulator" (
                                                     }
                                                 }
 
-                                                def Xform "left_arm_picker_2"
+                                                def Xform "left_arm_picker_1_outer_link"
                                                 {
-                                                    quatf xformOp:orient = (6.123234e-17, 0, 0, 1)
+                                                    quatf xformOp:orient = (1, 0, 0, 0)
                                                     float3 xformOp:scale = (1, 1, 1)
-                                                    double3 xformOp:translate = (-0.0475, 0, 0.16754)
+                                                    double3 xformOp:translate = (0.03657, 0, 0.098332)
                                                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-                                                    def Xform "gripper_finger" (
+                                                    def Xform "gripper_outer_link" (
                                                         instanceable = true
-                                                        prepend references = @./instances.usda@</Instances/gripper_finger>
+                                                        prepend references = @./instances.usda@</Instances/gripper_outer_link>
                                                     )
                                                     {
                                                         quatd xformOp:orient = (1, 0, 0, 0)
@@ -388,31 +456,227 @@ def Xform "movensys_manipulator" (
                                                         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                                                     }
 
-                                                    def Cube "box" (
-                                                        prepend apiSchemas = ["PhysicsCollisionAPI"]
-                                                    )
-                                                    {
-                                                        float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
-                                                        uniform token purpose = "guide"
-                                                        double size = 1
-                                                        quatf xformOp:orient = (1, 0, 0, 0)
-                                                        float3 xformOp:scale = (0.012, 0.021, 0.034)
-                                                        double3 xformOp:translate = (0.006, 0, 0)
-                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                                                    }
-
-                                                    def Xform "gripper_finger_1" (
-                                                        displayName = "gripper_finger"
+                                                    def Xform "gripper_outer_link_1" (
+                                                        displayName = "gripper_outer_link"
                                                         instanceable = true
-                                                        prepend references = @./instances.usda@</Instances/gripper_finger_1>
+                                                        prepend references = @./instances.usda@</Instances/gripper_outer_link_1>
                                                         uiHints = {
-                                                            string displayName = "gripper_finger"
+                                                            string displayName = "gripper_outer_link"
                                                         }
                                                     )
                                                     {
                                                         quatd xformOp:orient = (1, 0, 0, 0)
                                                         double3 xformOp:scale = (1, 1, 1)
                                                         double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "left_arm_picker_1_rocker"
+                                                {
+                                                    quatf xformOp:orient = (1, 0, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.015896, 0, 0.105856)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "gripper_rocker" (
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/gripper_rocker>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+
+                                                    def Xform "left_arm_picker_1_push_rod" (
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/gripper_push_rod>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.029365, 0, -0.022509)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "left_arm_picker_2_inner_link"
+                                                {
+                                                    quatf xformOp:orient = (6.123234e-17, 0, 0, 1)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (-0.015896, 0, 0.105856)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "gripper_inner_link" (
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/gripper_inner_link>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+
+                                                    def Xform "left_arm_picker_2"
+                                                    {
+                                                        quatf xformOp:orient = (1, 0, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0391, 0, 0.038681)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "gripper_finger" (
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/gripper_finger>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "left_arm_picker_2_coupler"
+                                                        {
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.011276, 0, -0.004104)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "gripper_coupler" (
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/gripper_coupler>
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "gripper_coupler_1" (
+                                                                displayName = "gripper_coupler"
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/gripper_coupler_1>
+                                                                uiHints = {
+                                                                    string displayName = "gripper_coupler"
+                                                                }
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+                                                        }
+
+                                                        def Cube "box" (
+                                                            prepend apiSchemas = ["PhysicsCollisionAPI"]
+                                                        )
+                                                        {
+                                                            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                                            uniform token purpose = "guide"
+                                                            double size = 1
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (0.012, 0.021, 0.034)
+                                                            double3 xformOp:translate = (-0.001496, 0, 0.023003)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "gripper_finger_1" (
+                                                            displayName = "gripper_finger"
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/gripper_finger_1>
+                                                            uiHints = {
+                                                                string displayName = "gripper_finger"
+                                                            }
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+                                                    }
+
+                                                    def Xform "gripper_inner_link_1" (
+                                                        displayName = "gripper_inner_link"
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/gripper_inner_link_1>
+                                                        uiHints = {
+                                                            string displayName = "gripper_inner_link"
+                                                        }
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "left_arm_picker_2_outer_link"
+                                                {
+                                                    quatf xformOp:orient = (6.123234e-17, 0, 0, 1)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (-0.03657, 0, 0.098332)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "gripper_outer_link" (
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/gripper_outer_link>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+
+                                                    def Xform "gripper_outer_link_1" (
+                                                        displayName = "gripper_outer_link"
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/gripper_outer_link_1>
+                                                        uiHints = {
+                                                            string displayName = "gripper_outer_link"
+                                                        }
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "left_arm_picker_2_rocker"
+                                                {
+                                                    quatf xformOp:orient = (6.123234e-17, 0, 0, 1)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (-0.015896, 0, 0.105856)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "gripper_rocker" (
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/gripper_rocker>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+
+                                                    def Xform "left_arm_picker_2_push_rod" (
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/gripper_push_rod>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.029365, 0, -0.022509)
                                                         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                                                     }
                                                 }
@@ -428,37 +692,11 @@ def Xform "movensys_manipulator" (
                                                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                                                 }
 
-                                                def Xform "gripper_linkage" (
-                                                    instanceable = true
-                                                    prepend references = @./instances.usda@</Instances/gripper_linkage>
-                                                )
-                                                {
-                                                    quatd xformOp:orient = (1, 0, 0, 0)
-                                                    double3 xformOp:scale = (1, 1, 1)
-                                                    double3 xformOp:translate = (0, 0, 0)
-                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                                                }
-
-                                                def Xform "gripper_linkage_1" (
-                                                    displayName = "gripper_linkage"
-                                                    instanceable = true
-                                                    prepend references = @./instances.usda@</Instances/gripper_linkage>
-                                                    uiHints = {
-                                                        string displayName = "gripper_linkage"
-                                                    }
-                                                )
-                                                {
-                                                    quatd xformOp:orient = (0, 0, 0, 1)
-                                                    double3 xformOp:scale = (1, 1, 1)
-                                                    double3 xformOp:translate = (0, 0, 0)
-                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                                                }
-
                                                 def Xform "left_arm_grasp"
                                                 {
                                                     quatf xformOp:orient = (1, 0, 0, 0)
                                                     float3 xformOp:scale = (1, 1, 1)
-                                                    double3 xformOp:translate = (0, 0, 0.16754)
+                                                    double3 xformOp:translate = (0, 0, 0.18321)
                                                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                                                 }
                                             }
@@ -727,16 +965,16 @@ def Xform "movensys_manipulator" (
                                                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                                                 }
 
-                                                def Xform "right_arm_picker_1"
+                                                def Xform "right_arm_picker_1_inner_link"
                                                 {
                                                     quatf xformOp:orient = (1, 0, 0, 0)
                                                     float3 xformOp:scale = (1, 1, 1)
-                                                    double3 xformOp:translate = (0.0475, 0, 0.16754)
+                                                    double3 xformOp:translate = (0.015896, 0, 0.105856)
                                                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-                                                    def Xform "gripper_finger" (
+                                                    def Xform "gripper_inner_link" (
                                                         instanceable = true
-                                                        prepend references = @./instances.usda@</Instances/gripper_finger>
+                                                        prepend references = @./instances.usda@</Instances/gripper_inner_link>
                                                     )
                                                     {
                                                         quatd xformOp:orient = (1, 0, 0, 0)
@@ -745,25 +983,93 @@ def Xform "movensys_manipulator" (
                                                         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                                                     }
 
-                                                    def Cube "box" (
-                                                        prepend apiSchemas = ["PhysicsCollisionAPI"]
-                                                    )
+                                                    def Xform "right_arm_picker_1"
                                                     {
-                                                        float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
-                                                        uniform token purpose = "guide"
-                                                        double size = 1
                                                         quatf xformOp:orient = (1, 0, 0, 0)
-                                                        float3 xformOp:scale = (0.012, 0.021, 0.034)
-                                                        double3 xformOp:translate = (0.006, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0391, 0, 0.038681)
                                                         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "gripper_finger" (
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/gripper_finger>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "right_arm_picker_1_coupler"
+                                                        {
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.011276, 0, -0.004104)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "gripper_coupler" (
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/gripper_coupler>
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "gripper_coupler_1" (
+                                                                displayName = "gripper_coupler"
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/gripper_coupler_1>
+                                                                uiHints = {
+                                                                    string displayName = "gripper_coupler"
+                                                                }
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+                                                        }
+
+                                                        def Cube "box" (
+                                                            prepend apiSchemas = ["PhysicsCollisionAPI"]
+                                                        )
+                                                        {
+                                                            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                                            uniform token purpose = "guide"
+                                                            double size = 1
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (0.012, 0.021, 0.034)
+                                                            double3 xformOp:translate = (-0.001496, 0, 0.023003)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "gripper_finger_1" (
+                                                            displayName = "gripper_finger"
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/gripper_finger_1>
+                                                            uiHints = {
+                                                                string displayName = "gripper_finger"
+                                                            }
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
                                                     }
 
-                                                    def Xform "gripper_finger_1" (
-                                                        displayName = "gripper_finger"
+                                                    def Xform "gripper_inner_link_1" (
+                                                        displayName = "gripper_inner_link"
                                                         instanceable = true
-                                                        prepend references = @./instances.usda@</Instances/gripper_finger_1>
+                                                        prepend references = @./instances.usda@</Instances/gripper_inner_link_1>
                                                         uiHints = {
-                                                            string displayName = "gripper_finger"
+                                                            string displayName = "gripper_inner_link"
                                                         }
                                                     )
                                                     {
@@ -774,16 +1080,16 @@ def Xform "movensys_manipulator" (
                                                     }
                                                 }
 
-                                                def Xform "right_arm_picker_2"
+                                                def Xform "right_arm_picker_1_outer_link"
                                                 {
-                                                    quatf xformOp:orient = (6.123234e-17, 0, 0, 1)
+                                                    quatf xformOp:orient = (1, 0, 0, 0)
                                                     float3 xformOp:scale = (1, 1, 1)
-                                                    double3 xformOp:translate = (-0.0475, 0, 0.16754)
+                                                    double3 xformOp:translate = (0.03657, 0, 0.098332)
                                                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-                                                    def Xform "gripper_finger" (
+                                                    def Xform "gripper_outer_link" (
                                                         instanceable = true
-                                                        prepend references = @./instances.usda@</Instances/gripper_finger>
+                                                        prepend references = @./instances.usda@</Instances/gripper_outer_link>
                                                     )
                                                     {
                                                         quatd xformOp:orient = (1, 0, 0, 0)
@@ -792,31 +1098,227 @@ def Xform "movensys_manipulator" (
                                                         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                                                     }
 
-                                                    def Cube "box" (
-                                                        prepend apiSchemas = ["PhysicsCollisionAPI"]
-                                                    )
-                                                    {
-                                                        float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
-                                                        uniform token purpose = "guide"
-                                                        double size = 1
-                                                        quatf xformOp:orient = (1, 0, 0, 0)
-                                                        float3 xformOp:scale = (0.012, 0.021, 0.034)
-                                                        double3 xformOp:translate = (0.006, 0, 0)
-                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                                                    }
-
-                                                    def Xform "gripper_finger_1" (
-                                                        displayName = "gripper_finger"
+                                                    def Xform "gripper_outer_link_1" (
+                                                        displayName = "gripper_outer_link"
                                                         instanceable = true
-                                                        prepend references = @./instances.usda@</Instances/gripper_finger_1>
+                                                        prepend references = @./instances.usda@</Instances/gripper_outer_link_1>
                                                         uiHints = {
-                                                            string displayName = "gripper_finger"
+                                                            string displayName = "gripper_outer_link"
                                                         }
                                                     )
                                                     {
                                                         quatd xformOp:orient = (1, 0, 0, 0)
                                                         double3 xformOp:scale = (1, 1, 1)
                                                         double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "right_arm_picker_1_rocker"
+                                                {
+                                                    quatf xformOp:orient = (1, 0, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.015896, 0, 0.105856)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "gripper_rocker" (
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/gripper_rocker>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+
+                                                    def Xform "right_arm_picker_1_push_rod" (
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/gripper_push_rod>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.029365, 0, -0.022509)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "right_arm_picker_2_inner_link"
+                                                {
+                                                    quatf xformOp:orient = (6.123234e-17, 0, 0, 1)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (-0.015896, 0, 0.105856)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "gripper_inner_link" (
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/gripper_inner_link>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+
+                                                    def Xform "right_arm_picker_2"
+                                                    {
+                                                        quatf xformOp:orient = (1, 0, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0391, 0, 0.038681)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "gripper_finger" (
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/gripper_finger>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "right_arm_picker_2_coupler"
+                                                        {
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.011276, 0, -0.004104)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "gripper_coupler" (
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/gripper_coupler>
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "gripper_coupler_1" (
+                                                                displayName = "gripper_coupler"
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/gripper_coupler_1>
+                                                                uiHints = {
+                                                                    string displayName = "gripper_coupler"
+                                                                }
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+                                                        }
+
+                                                        def Cube "box" (
+                                                            prepend apiSchemas = ["PhysicsCollisionAPI"]
+                                                        )
+                                                        {
+                                                            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                                            uniform token purpose = "guide"
+                                                            double size = 1
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (0.012, 0.021, 0.034)
+                                                            double3 xformOp:translate = (-0.001496, 0, 0.023003)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "gripper_finger_1" (
+                                                            displayName = "gripper_finger"
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/gripper_finger_1>
+                                                            uiHints = {
+                                                                string displayName = "gripper_finger"
+                                                            }
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+                                                    }
+
+                                                    def Xform "gripper_inner_link_1" (
+                                                        displayName = "gripper_inner_link"
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/gripper_inner_link_1>
+                                                        uiHints = {
+                                                            string displayName = "gripper_inner_link"
+                                                        }
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "right_arm_picker_2_outer_link"
+                                                {
+                                                    quatf xformOp:orient = (6.123234e-17, 0, 0, 1)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (-0.03657, 0, 0.098332)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "gripper_outer_link" (
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/gripper_outer_link>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+
+                                                    def Xform "gripper_outer_link_1" (
+                                                        displayName = "gripper_outer_link"
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/gripper_outer_link_1>
+                                                        uiHints = {
+                                                            string displayName = "gripper_outer_link"
+                                                        }
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "right_arm_picker_2_rocker"
+                                                {
+                                                    quatf xformOp:orient = (6.123234e-17, 0, 0, 1)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (-0.015896, 0, 0.105856)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "gripper_rocker" (
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/gripper_rocker>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+
+                                                    def Xform "right_arm_picker_2_push_rod" (
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/gripper_push_rod>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.029365, 0, -0.022509)
                                                         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                                                     }
                                                 }
@@ -832,37 +1334,11 @@ def Xform "movensys_manipulator" (
                                                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                                                 }
 
-                                                def Xform "gripper_linkage" (
-                                                    instanceable = true
-                                                    prepend references = @./instances.usda@</Instances/gripper_linkage>
-                                                )
-                                                {
-                                                    quatd xformOp:orient = (1, 0, 0, 0)
-                                                    double3 xformOp:scale = (1, 1, 1)
-                                                    double3 xformOp:translate = (0, 0, 0)
-                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                                                }
-
-                                                def Xform "gripper_linkage_1" (
-                                                    displayName = "gripper_linkage"
-                                                    instanceable = true
-                                                    prepend references = @./instances.usda@</Instances/gripper_linkage>
-                                                    uiHints = {
-                                                        string displayName = "gripper_linkage"
-                                                    }
-                                                )
-                                                {
-                                                    quatd xformOp:orient = (0, 0, 0, 1)
-                                                    double3 xformOp:scale = (1, 1, 1)
-                                                    double3 xformOp:translate = (0, 0, 0)
-                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                                                }
-
                                                 def Xform "right_arm_grasp"
                                                 {
                                                     quatf xformOp:orient = (1, 0, 0, 0)
                                                     float3 xformOp:scale = (1, 1, 1)
-                                                    double3 xformOp:translate = (0, 0, 0.16754)
+                                                    double3 xformOp:translate = (0, 0, 0.18321)
                                                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                                                 }
                                             }
